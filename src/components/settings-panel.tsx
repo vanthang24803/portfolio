@@ -15,7 +15,13 @@ import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
 
 const UI_FONTS = [
-  { id: "inter", label: "Inter", value: "Inter, sans-serif", url: null },
+  { id: "roboto", label: "Roboto (CV)", value: "Roboto, sans-serif", url: null },
+  {
+    id: "inter",
+    label: "Inter",
+    value: "Inter, sans-serif",
+    url: "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
+  },
   {
     id: "dm-sans",
     label: "DM Sans",
@@ -37,12 +43,12 @@ const UI_FONTS = [
 ];
 
 const PRIMARY_COLORS = [
-  { id: "blue",   label: "Blue",   hsl: "208 100% 44%", activeHsl: "208 100% 34%" },
-  { id: "green",  label: "Green",  hsl: "142 71% 45%",  activeHsl: "142 71% 35%" },
-  { id: "purple", label: "Purple", hsl: "262 83% 58%",  activeHsl: "262 83% 48%" },
-  { id: "orange", label: "Orange", hsl: "25 95% 53%",   activeHsl: "25 95% 43%"  },
-  { id: "red",    label: "Red",    hsl: "0 84% 60%",    activeHsl: "0 84% 50%"   },
-  { id: "pink",   label: "Pink",   hsl: "323 72% 65%",  activeHsl: "323 72% 55%" },
+  { id: "blue",   label: "Blue",   hsl: "208 100% 44%", activeHsl: "208 100% 34%", secondaryHsl: "228 59% 32%" },
+  { id: "green",  label: "Green",  hsl: "142 71% 45%",  activeHsl: "142 71% 35%", secondaryHsl: "142 65% 22%" },
+  { id: "purple", label: "Purple", hsl: "262 83% 58%",  activeHsl: "262 83% 48%", secondaryHsl: "262 65% 28%" },
+  { id: "orange", label: "Orange", hsl: "25 95% 53%",   activeHsl: "25 95% 43%",  secondaryHsl: "25 80% 26%"  },
+  { id: "red",    label: "Red",    hsl: "0 84% 60%",    activeHsl: "0 84% 50%",   secondaryHsl: "0 70% 28%"   },
+  { id: "pink",   label: "Pink",   hsl: "323 72% 65%",  activeHsl: "323 72% 55%", secondaryHsl: "323 60% 26%" },
 ];
 
 const KANJI_FONTS = [
@@ -132,7 +138,7 @@ export function SettingsPanel() {
 
   // restore + apply saved font on mount / locale change
   useEffect(() => {
-    const uf = localStorage.getItem("ui-font") || "inter";
+    const uf = localStorage.getItem("ui-font") || "roboto";
     const kf = localStorage.getItem("kanji-font") || "system";
     setUiFont(uf);
     setKanjiFont(kf);
@@ -140,7 +146,7 @@ export function SettingsPanel() {
       ? KANJI_FONTS.find((f) => f.id === kf)
       : UI_FONTS.find((f) => f.id === uf);
     if (active?.url) injectFont(active.url);
-    document.body.style.fontFamily = active && active.id !== "inter" && active.id !== "system"
+    document.body.style.fontFamily = active && active.id !== "roboto" && active.id !== "system"
       ? active.value
       : "";
   }, [isJa]);
@@ -154,6 +160,7 @@ export function SettingsPanel() {
       document.documentElement.style.setProperty("--primary", color.hsl);
       document.documentElement.style.setProperty("--primary-active", color.activeHsl);
       document.documentElement.style.setProperty("--ring", color.hsl);
+      document.documentElement.style.setProperty("--secondary", color.secondaryHsl);
     }
   }, []);
 
@@ -170,7 +177,7 @@ export function SettingsPanel() {
     setUiFont(id);
     localStorage.setItem("ui-font", id);
     if (font.url) injectFont(font.url);
-    document.body.style.fontFamily = id === "inter" ? "" : font.value;
+    document.body.style.fontFamily = id === "roboto" ? "" : font.value;
   };
 
   const handleKanjiFont = (id: string) => {
@@ -192,10 +199,11 @@ export function SettingsPanel() {
     document.documentElement.style.setProperty("--primary", color.hsl);
     document.documentElement.style.setProperty("--primary-active", color.activeHsl);
     document.documentElement.style.setProperty("--ring", color.hsl);
+    document.documentElement.style.setProperty("--secondary", color.secondaryHsl);
   };
 
   const handleReset = () => {
-    setUiFont("inter");
+    setUiFont("roboto");
     setKanjiFont("system");
     setPrimaryColor("blue");
     localStorage.removeItem("ui-font");
@@ -205,13 +213,14 @@ export function SettingsPanel() {
     document.documentElement.style.removeProperty("--primary");
     document.documentElement.style.removeProperty("--primary-active");
     document.documentElement.style.removeProperty("--ring");
+    document.documentElement.style.removeProperty("--secondary");
     setTheme("light");
   };
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <button className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "px-2")}>
+        <button className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "size-8 sm:size-9 p-0 flex items-center justify-center rounded-full")}>
           <Settings className="size-4" />
         </button>
       </DialogTrigger>

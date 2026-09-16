@@ -15,11 +15,12 @@ interface LocaleCtx {
 
 const LocaleContext = createContext<LocaleCtx>({ locale: "en", setLocale: () => {} });
 
-function TitleSync() {
+function TitleSync({ locale }: { locale: Locale }) {
   const t = useTranslations("Metadata");
   useEffect(() => {
     document.title = t("title");
-  }, [t]);
+    document.documentElement.lang = locale;
+  }, [t, locale]);
   return null;
 }
 
@@ -46,8 +47,8 @@ export function ClientLocaleProvider({
 
   return (
     <LocaleContext.Provider value={{ locale, setLocale }}>
-      <NextIntlClientProvider key={locale} locale={locale} messages={MESSAGES[locale]}>
-        <TitleSync />
+      <NextIntlClientProvider key={locale} locale={locale} messages={MESSAGES[locale]} timeZone={locale === "ja" ? "Asia/Tokyo" : "Asia/Ho_Chi_Minh"}>
+        <TitleSync locale={locale} />
         {children}
       </NextIntlClientProvider>
     </LocaleContext.Provider>

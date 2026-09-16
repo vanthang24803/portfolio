@@ -3,20 +3,22 @@
 import { cn } from "@/lib/utils";
 import { cva, type VariantProps } from "class-variance-authority";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import React, { PropsWithChildren, useRef } from "react";
+import React, { PropsWithChildren, useEffect, useRef, useState } from "react";
 
 export interface DockProps extends VariantProps<typeof dockVariants> {
   className?: string;
   magnification?: number;
   distance?: number;
+  size?: number;
   children: React.ReactNode;
 }
 
-const DEFAULT_MAGNIFICATION = 60;
-const DEFAULT_DISTANCE = 140;
+const DEFAULT_MAGNIFICATION = 56;
+const DEFAULT_DISTANCE = 120;
+const DEFAULT_SIZE = 40;
 
 const dockVariants = cva(
-  "mx-auto w-max h-full p-2 flex items-end rounded-full border"
+  "mx-auto w-max max-w-[calc(100vw-1.5rem)] h-full p-1 sm:p-2 flex items-center rounded-full border bg-background"
 );
 
 const Dock = React.forwardRef<HTMLDivElement, DockProps>(
@@ -26,20 +28,33 @@ const Dock = React.forwardRef<HTMLDivElement, DockProps>(
       children,
       magnification = DEFAULT_MAGNIFICATION,
       distance = DEFAULT_DISTANCE,
+      size,
       ...props
     },
     ref
   ) => {
     const mousex = useMotionValue(Infinity);
+    const [isMobile, setIsMobile] = useState(false);
+
+    useEffect(() => {
+      const check = () => setIsMobile(window.innerWidth < 640);
+      check();
+      window.addEventListener("resize", check);
+      return () => window.removeEventListener("resize", check);
+    }, []);
+
+    const effectiveSize = size ?? (isMobile ? 32 : DEFAULT_SIZE);
+    const effectiveMag = isMobile ? 34 : magnification;
 
     const renderChildren = () => {
-      return React.Children.map(children, (child: any) => {
-        if (React.isValidElement(child)) {
+      return React.Children.map(children, (child: React.ReactNode) => {
+        if (React.isValidElement<DockIconProps>(child)) {
           return React.cloneElement(child, {
             mousex,
-            magnification,
+            magnification: effectiveMag,
             distance,
-          } as DockIconProps);
+            size: child.props.size ?? effectiveSize,
+          });
         }
         return child;
       });
@@ -72,7 +87,7 @@ export interface DockIconProps {
 }
 
 const DockIcon = ({
-  size,
+  size = DEFAULT_SIZE,
   magnification = DEFAULT_MAGNIFICATION,
   distance = DEFAULT_DISTANCE,
   mousex,
@@ -90,7 +105,7 @@ const DockIcon = ({
   let widthSync = useTransform(
     distanceCalc,
     [-distance, 0, distance],
-    [40, magnification, 40]
+    [size, magnification, size]
   );
 
   let width = useSpring(widthSync, {
@@ -104,7 +119,7 @@ const DockIcon = ({
       ref={ref}
       style={{ width }}
       className={cn(
-        "flex aspect-square cursor-pointer items-center justify-center rounded-full",
+        "flex aspect-square cursor-pointer items-center justify-center rounded-full shrink-0",
         className
       )}
       {...props}

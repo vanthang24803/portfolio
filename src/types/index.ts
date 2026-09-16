@@ -56,6 +56,7 @@ type Education = {
   end: string;
   project: EducationProject[];
   status?: string;
+  image?: string;
 };
 
 export type DataType = {
@@ -85,6 +86,7 @@ export interface ResumeCardProps {
   href?: string;
   period: string;
   project?: ProjectProps[];
+  image?: string;
 }
 
 export interface ClientProps {

@@ -10,7 +10,7 @@ export function LanguageToggle() {
     <Button
       variant="ghost"
       size="icon"
-      className="px-2"
+      className="size-8 sm:size-9 p-0 flex items-center justify-center rounded-full"
       onClick={() => setLocale(locale === "ja" ? "en" : "ja")}
       aria-label="Toggle language"
     >

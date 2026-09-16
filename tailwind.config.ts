@@ -20,7 +20,7 @@ const config = {
     },
     extend: {
       fontFamily: {
-        sans: ["Inter", "var(--font-sans)", ...defaultTheme.fontFamily.sans],
+        sans: ["var(--font-sans)", "Roboto", ...defaultTheme.fontFamily.sans],
       },
       colors: {
         border: "hsl(var(--border))",
