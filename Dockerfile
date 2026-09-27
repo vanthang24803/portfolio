@@ -1,35 +1,37 @@
-FROM oven/bun:alpine AS base
-
-# ---- deps ----
-FROM base AS deps
+# ---- Build Stage ----
+FROM oven/bun:alpine AS builder
 WORKDIR /app
+
+# Cache dependencies
 COPY package.json bun.lock ./
 RUN bun install --frozen-lockfile
 
-# ---- builder ----
-FROM base AS builder
-WORKDIR /app
-COPY --from=deps /app/node_modules ./node_modules
+# Copy source and build static output
 COPY . .
-ENV NEXT_TELEMETRY_DISABLED=1
-ENV DOCKER_BUILD=1
 RUN bun run build
 
-# ---- runner ----
-FROM node:22-alpine AS runner
-WORKDIR /app
-ENV NODE_ENV=production
-ENV NEXT_TELEMETRY_DISABLED=1
+# ---- Production Static Server Stage ----
+FROM nginx:alpine AS runner
 
-RUN addgroup --system --gid 1001 nodejs &&     adduser --system --uid 1001 nextjs
+# NGINX configuration for serving Astro static output on port 3000
+RUN printf 'server {\n\
+    listen 3000;\n\
+    server_name localhost;\n\
+    root /usr/share/nginx/html;\n\
+    index index.html;\n\
+    error_page 404 /404.html;\n\
+    location / {\n\
+        try_files $uri $uri/ $uri.html /index.html =404;\n\
+    }\n\
+    location ~* \\.(?:css|js|woff2?|svg|png|jpg|jpeg|webp|ico)$ {\n\
+        expires 1y;\n\
+        add_header Cache-Control "public, max-age=31536000, immutable";\n\
+    }\n\
+}\n' > /etc/nginx/conf.d/default.conf
 
-COPY --from=builder /app/public ./public
-COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
-COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
+# Copy static artifacts to NGINX html root
+COPY --from=builder /app/out /usr/share/nginx/html
 
-USER nextjs
 EXPOSE 3000
-ENV PORT=3000
-ENV HOSTNAME="0.0.0.0"
 
-CMD ["node", "server.js"]
+CMD ["nginx", "-g", "daemon off;"]

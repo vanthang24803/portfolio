@@ -4,131 +4,164 @@
 [![React 19](https://img.shields.io/badge/React-19-61dafb?logo=react&logoColor=black)](https://react.dev/)
 [![Tailwind CSS v4](https://img.shields.io/badge/Tailwind_CSS-v4-38bdf8?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![Cloudflare Pages](https://img.shields.io/badge/Deployed_on-Cloudflare_Pages-f38020?logo=cloudflare&logoColor=white)](https://pages.cloudflare.com/)
+[![Docker](https://img.shields.io/badge/Docker-Ready-2496ed?logo=docker&logoColor=white)](https://www.docker.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-> Trang hồ sơ cá nhân (Portfolio / Interactive CV) của **Thắng Nguyễn Văn (May)** — Kỹ sư phần mềm Fullstack chuyên sâu về kiến trúc Fintech, hệ thống thanh toán ngân hàng lõi và vi dịch vụ phân tán.
+> Interactive Developer Portfolio & Digital Resume of **Thang Nguyen Van (May)** — Senior Fullstack Software Engineer specializing in fintech architectures, core banking integrations, and high-concurrency distributed microservices.
 
-🌐 **Trang web chính thức:** [cv.thangnguyen.io.vn](https://cv.thangnguyen.io.vn)
-
----
-
-## ✨ Điểm nổi bật (Key Features)
-
-- ⚡ **Astro v5 Core:** Kiến trúc tĩnh siêu tốc, tải trang tức thì, zero-JS mặc định với cơ chế React Islands (`@astrojs/react`) cho các thành phần tương tác.
-- 🎨 **Apple Liquid Glass UI:** Giao diện lấy cảm hứng từ ngôn ngữ thiết kế kính mờ thủy tinh lỏng của Apple (visionOS / macOS Sonoma), hiệu ứng phản quang specular rim và bóng mờ đa tầng.
-- 🦊 **Interactive Page Mascot:** Tích hợp mascot tương tác từ [`page-mascot`](https://koboyo.com/page-mascot), tự động xoay đầu dõi theo con trỏ chuột, biểu cảm phản hồi khi poke/click (bắn tim, nháy mắt, lấp lánh, chóng mặt) và hỗ trợ đổi 7 nhân vật thú cưng.
-- 📱 **Mobile-First & Responsive:** Mascot và Avatar đặt song song (`//`) bằng kích thước nhau trên mobile, chuyển sang ghim cố định lề trái màn hình trên desktop.
-- 🌐 **Đa ngôn ngữ (i18n):** Hỗ trợ chuyển đổi tức thì giữa Tiếng Anh (English) và Tiếng Nhật (日本語).
-- 🌓 **Chế độ Sáng / Tối (Dark / Light Mode):** Hỗ trợ chuyển đổi theme mượt mà không chớp nháy (Zero FOUC), tùy biến bảng màu accent và font chữ qua bảng cài đặt.
-- ☁️ **Cloudflare Pages Ready:** Tự động build tĩnh vào thư mục `./out/` và triển khai trực tiếp qua Cloudflare Wrangler.
+🌐 **Live Website:** [cv.thangnguyen.io.vn](https://cv.thangnguyen.io.vn)
 
 ---
 
-## 🛠️ Công nghệ sử dụng (Tech Stack)
+## ✨ Key Features
 
-| Lĩnh vực | Công nghệ |
+- ⚡ **Astro v5 Core:** High-performance static site generation (SSG) with near-instant page loads, zero client-side JavaScript by default, and selective hydration via React Islands (`@astrojs/react`).
+- 🎨 **Apple Liquid Glass UI:** Refined visual design inspired by visionOS and macOS frosted glass aesthetics (`.glass-panel`), featuring specular rim highlights, subtle backdrop blur, and multi-depth ambient shadows.
+- 🦊 **Interactive Page Mascot:** Integrated with Koboyo's [`page-mascot`](https://koboyo.com/page-mascot). Dynamically tracks cursor movement across 9 head directions, reacts to clicks/pokes with expressive states (blink, heart, sparkle, wink, dizzy), and supports switching between 7 animal companions.
+- 📱 **Mobile-First Responsive Layout:** Mascot and Avatar sit parallel (`//`) with matching dimensions on mobile viewports, transitioning to a fixed left-margin companion on wide desktop displays.
+- 🌐 **Bilingual Localization (i18n):** Instant locale switching between English (`en`) and Japanese (`ja`) with persistent preferences.
+- 🌓 **Theme Customization:** Seamless Light/Dark mode transitions with zero flash of unstyled content (FOUC), alongside a dedicated preferences panel for custom primary colors and typography.
+- ☁️ **Cloudflare Pages & Docker Ready:** Preconfigured for automated deployments to Cloudflare Pages via Wrangler, with a production-grade multi-stage NGINX Alpine Dockerfile.
+
+---
+
+## 🛠️ Tech Stack
+
+| Category | Technology |
 | :--- | :--- |
-| **Framework** | [Astro v5](https://astro.build/) (Static Site Generation / Islands Architecture) |
+| **Framework** | [Astro v5](https://astro.build/) (Static Site Generation / React Islands) |
 | **UI Library** | [React 19](https://react.dev/), [Radix UI](https://www.radix-ui.com/) Primitives, [Shadcn UI](https://ui.shadcn.com/) |
-| **Styling** | [Tailwind CSS v4](https://tailwindcss.com/) (`@tailwindcss/vite`), CSS Variables |
+| **Styling** | [Tailwind CSS v4](https://tailwindcss.com/) (`@tailwindcss/vite`), Modern CSS Variables |
 | **Animations** | [Framer Motion](https://www.framer.com/motion/), [Magic UI](https://magicui.design/) (Dock, Blur Fade), [React Fast Marquee](https://www.react-fast-marquee.com/) |
 | **Interactive** | [`page-mascot`](https://koboyo.com/page-mascot), [Canvas Confetti](https://www.npmjs.com/package/canvas-confetti) |
 | **Icons** | [Lucide React](https://lucide.dev/), [Radix Icons](https://icons.radix-ui.com/) |
 | **Package Manager** | [Bun](https://bun.sh/) / Node.js 20+ |
-| **Hosting** | [Cloudflare Pages](https://pages.cloudflare.com/) ([Wrangler](https://developers.cloudflare.com/workers/wrangler/)) |
+| **Containerization** | [Docker](https://www.docker.com/) (Multi-stage build with NGINX Alpine) |
+| **Deployment** | [Cloudflare Pages](https://pages.cloudflare.com/) ([Wrangler](https://developers.cloudflare.com/workers/wrangler/)) |
 
 ---
 
-## 📁 Cấu trúc thư mục (Project Structure)
+## 📁 Project Structure
 
 ```text
 portfolio/
+├── .github/
+│   └── workflows/          # GitHub Actions CI/CD workflows
 ├── public/                 # Static assets (fonts, certificates, mascots, resume PDFs)
-│   ├── cv/                 # File CV PDF (EN, JA)
-│   ├── mascots/            # Sprite sheet 3×3 cho Page Mascot
-│   ├── favicon.svg         # Favicon
-│   ├── robots.txt          # SEO Robots configuration
-│   └── sitemap.xml         # Sitemap index
+│   ├── cv/                 # Resume files in PDF format (EN, JA)
+│   ├── mascots/            # 3×3 sprite sheets for interactive mascot
+│   ├── favicon.svg         # Site favicon
+│   ├── robots.txt          # Search engine crawler directives
+│   └── sitemap.xml         # XML Sitemap
 ├── src/
 │   ├── app/
-│   │   ├── globals.css     # Design tokens, Apple Liquid Glass (.glass-panel)
-│   │   └── page.tsx        # Nội dung chính của Portfolio (Sections, Experience, Skills)
+│   │   ├── globals.css     # Design tokens and Apple Liquid Glass styles
+│   │   └── page.tsx        # Main portfolio content, sections, and logic
 │   ├── components/
-│   │   ├── magicui/        # Dock, BlurFade animations
-│   │   ├── ui/             # Button, Avatar, Card, Dialog, Toast, Tooltip
-│   │   ├── download-cv.tsx # Nút tải CV kèm hiệu ứng Confetti
-│   │   ├── language-toggle.tsx # Nút chuyển đổi ngôn ngữ EN / JA
-│   │   ├── mode-toggle.tsx # Nút chuyển đổi Dark / Light mode
-│   │   ├── navbar.tsx      # Thanh Dock kính mờ cố định phía dưới
-│   │   ├── page-mascot.tsx # Component Mascot bám chuột & đổi nhân vật
-│   │   ├── project-card.tsx# Thẻ dự án cá nhân
-│   │   ├── resume-card.tsx # Thẻ mốc thời gian kinh nghiệm & học vấn
-│   │   └── settings-panel.tsx # Bảng tùy biến giao diện, font chữ, màu sắc
+│   │   ├── magicui/        # Dock and blur-fade animations
+│   │   ├── ui/             # Reusable UI primitives (Button, Card, Dialog, Toast)
+│   │   ├── download-cv.tsx # CV preview and download trigger with confetti
+│   │   ├── language-toggle.tsx # Locale switcher button
+│   │   ├── mode-toggle.tsx # Dark/Light theme toggle button
+│   │   ├── navbar.tsx      # Floating liquid glass dock navigation
+│   │   ├── page-mascot.tsx # Interactive cursor-tracking mascot component
+│   │   ├── project-card.tsx# Project portfolio cards
+│   │   ├── resume-card.tsx # Chronological experience and education cards
+│   │   └── settings-panel.tsx # Theme and font customization dialog
 │   ├── data/
-│   │   └── resume.tsx      # Dữ liệu hồ sơ (bản tiếng Anh & tiếng Nhật)
+│   │   └── resume.tsx      # Portfolio resume data (English and Japanese)
 │   ├── layouts/
-│   │   └── Layout.astro    # Shell HTML gốc (SEO, Fonts, Dark Mode inline script)
+│   │   └── Layout.astro    # Base HTML document layout and SEO metadata
 │   ├── lib/
-│   │   └── next-shims.tsx  # Adapter tương thích cho Link & Image
-│   ├── messages/           # Từ điển bản địa hóa (en.json, ja.json)
+│   │   └── next-shims.tsx  # Next.js compatibility adapter for Link & Image
+│   ├── messages/           # Translation dictionaries (en.json, ja.json)
 │   ├── pages/
-│   │   ├── index.astro     # Entry point chính của Astro
-│   │   └── 404.astro       # Trang lỗi 404
-│   └── types/              # TypeScript interface & types
-├── astro.config.mjs        # Cấu hình Astro v5, React integration, Vite aliases
-├── tailwind.config.ts      # Cấu hình Tailwind CSS
-├── wrangler.jsonc          # Cấu hình Cloudflare Pages deployment
+│   │   ├── index.astro     # Main application entry point
+│   │   └── 404.astro       # Custom 404 error page
+│   └── types/              # TypeScript types and definitions
+├── astro.config.mjs        # Astro configuration with React and Tailwind Vite plugins
+├── Dockerfile              # Production multi-stage Docker build with NGINX
+├── tailwind.config.ts      # Tailwind CSS theme configuration
+├── wrangler.jsonc          # Cloudflare Pages deployment configuration
 └── package.json
 ```
 
 ---
 
-## 🚀 Khởi chạy dự án (Getting Started)
+## 🚀 Getting Started
 
-### Yêu cầu môi trường
-- [Bun](https://bun.sh/) (khuyến nghị) hoặc [Node.js](https://nodejs.org/) $\ge$ 20.0.0
+### Prerequisites
+- [Bun](https://bun.sh/) (recommended) or [Node.js](https://nodejs.org/) >= 20.0.0
 
-### 1. Cài đặt thư viện
+### 1. Installation
+Clone the repository and install dependencies:
 ```bash
 bun install
-# hoặc: npm install
+# or: npm install
 ```
 
-### 2. Chạy môi trường phát triển (Development)
+### 2. Development Server
+Start the local development server:
 ```bash
 bun run dev
-# Mở trình duyệt tại http://localhost:4321
+# Server running at http://localhost:4321
 ```
 
-### 3. Đóng gói bản phát hành (Production Build)
+### 3. Production Build
+Generate an optimized static build:
 ```bash
 bun run build
-# Bản build tĩnh xuất ra thư mục ./out/
+# Output files generated in ./out/
 ```
 
-### 4. Xem trước bản build (Preview)
+### 4. Local Preview
+Preview the production build locally:
 ```bash
 bun run preview
 ```
 
-### 5. Triển khai lên Cloudflare Pages
+---
+
+## 🐳 Docker Deployment
+
+The project includes an optimized multi-stage `Dockerfile`:
+- **Stage 1 (Builder):** Uses `oven/bun:alpine` to compile static assets.
+- **Stage 2 (Runner):** Uses `nginx:alpine` to serve static assets with gzip/brotli caching on port `3000`.
+
+### Build and Run with Docker
 ```bash
-bun run deploy
-# Tự động build và đẩy lên Cloudflare qua wrangler
+# Build the Docker image
+docker build -t portfolio:latest .
+
+# Run the container
+docker run -d -p 3000:3000 --name portfolio portfolio:latest
+
+# Open in browser
+open http://localhost:3000
 ```
 
 ---
 
-## 👤 Tác giả (Author)
+## ☁️ Cloudflare Pages Deployment
 
-**Thắng Nguyễn Văn (May)**
-- 💼 **LinkedIn:** [@thang-nguyen-143488256](https://www.linkedin.com/in/thang-nguyen-143488256/)
-- 🐙 **GitHub:** [@vanthang24803](https://github.com/vanthang24803)
-- ✉️ **Email:** [maynguyen24.work@gmail.com](mailto:maynguyen24.work@gmail.com)
-- 🌐 **Website:** [cv.thangnguyen.io.vn](https://cv.thangnguyen.io.vn)
+Deploy directly using Cloudflare Wrangler:
+```bash
+bun run deploy
+```
+This script triggers `bun run build` followed by `wrangler deploy` to synchronize the `./out/` directory with Cloudflare Pages.
 
 ---
 
-## 📄 Bản quyền (License)
+## 👤 Author
 
-Dự án này được phát hành dưới giấy phép [MIT License](LICENSE).
+**Thang Nguyen Van (May)**
+- 💼 **LinkedIn:** [@thang-nguyen-143488256](https://www.linkedin.com/in/thang-nguyen-143488256/)
+- 🐙 **GitHub:** [@vanthang24803](https://github.com/vanthang24803)
+- ✉️ **Email:** [maynguyen24.work@gmail.com](mailto:maynguyen24.work@gmail.com)
+- 🌐 **Portfolio:** [cv.thangnguyen.io.vn](https://cv.thangnguyen.io.vn)
+
+---
+
+## 📄 License
+
+This project is licensed under the [MIT License](LICENSE).
