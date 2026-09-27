@@ -1,5 +1,7 @@
 "use client";
 
+import { PageMascot } from "@/components/page-mascot";
+
 import BlurFade from "@/components/magicui/blur-fade";
 import BlurFadeText from "@/components/magicui/blur-fade-text";
 import { ProjectCard } from "@/components/project-card";
@@ -7,7 +9,7 @@ import { ResumeCard } from "@/components/resume-card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { DATA, DATA_JP } from "@/data/resume";
-import { useLocale, useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "@/components/locale-provider";
 import { useEffect, useRef, useState, type ComponentType } from "react";
 import Markdown from "react-markdown";
 import { DataType, ProjectProps } from "@/types";
@@ -18,9 +20,52 @@ import { Send, ChevronDown, FileText, Eye, Download, ExternalLink, LayoutGrid } 
 import confetti from "canvas-confetti";
 import { motion } from "framer-motion";
 import { toast } from "@/hooks/use-toast";
-import Marquee from "react-fast-marquee";
+import _Marquee from "react-fast-marquee";
+const Marquee = ((_Marquee as any)?.default?.default || (_Marquee as any)?.default || _Marquee) as typeof _Marquee;
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { ClaudeCode, Codex } from "@lobehub/icons";
+function ClaudeCodeIcon({ size = 20, className }: { size?: number; className?: string }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+    >
+      <title>Claude Code</title>
+      <path
+        clipRule="evenodd"
+        fillRule="evenodd"
+        d="M20.998 10.949H24v3.102h-3v3.028h-1.487V20H18v-2.921h-1.487V20H15v-2.921H9V20H7.488v-2.921H6V20H4.487v-2.921H3V14.05H0V10.95h3V5h17.998v5.949zM6 10.949h1.488V8.102H6v2.847zm10.51 0H18V8.102h-1.49v2.847z"
+        fill="#D97757"
+      />
+    </svg>
+  );
+}
+
+function CodexIcon({ size = 20, className }: { size?: number; className?: string }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+    >
+      <title>OpenAI Codex</title>
+      <path
+        d="M19.503 0H4.496A4.496 4.496 0 000 4.496v15.007A4.496 4.496 0 004.496 24h15.007A4.496 4.496 0 0024 19.503V4.496A4.496 4.496 0 0019.503 0z"
+        fill="#10a37f"
+      />
+      <circle cx="12" cy="12" r="5" fill="#ffffff" />
+    </svg>
+  );
+}
+
+const ClaudeCode = { Color: ClaudeCodeIcon };
+const Codex = { Color: CodexIcon };
 
 type SkillIconType = string | ComponentType<{ size?: number }>;
 
@@ -193,6 +238,11 @@ export default function Page() {
 
   return (
     <>
+      {/* Fixed Mascot on the left margin (wide screens) */}
+      <aside className="hidden xl:flex fixed top-28 left-[calc(50%-530px)] z-30 flex-col items-center select-none pointer-events-auto">
+        <PageMascot size={110} />
+      </aside>
+
       {/* Fixed TOC sidebar — visible only on wide screens */}
       <aside className="hidden xl:flex fixed top-1/2 -translate-y-1/2 left-[calc(50%+420px)] flex-col gap-1 w-36">
         <p className="text-[10px] font-semibold tracking-[0.08em] uppercase text-muted-foreground mb-2 px-2">
@@ -263,10 +313,19 @@ export default function Page() {
             />
           </div>
           <BlurFade delay={BLUR_FADE_DELAY}>
-            <Avatar className="size-28 sm:size-32 border border-hairline shadow-sm">
-              <AvatarImage alt={data?.name} src={data?.avatarUrl} className="object-cover object-top" />
-              <AvatarFallback className="text-xl font-semibold">{data?.initials}</AvatarFallback>
-            </Avatar>
+            <div className="flex items-center justify-start sm:justify-end gap-4">
+              {/* Mascot parallel (// song song) with avatar on mobile & tablet */}
+              <div className="xl:hidden">
+                <PageMascot
+                  size={112}
+                  mascotClassName="!w-28 !h-28 sm:!w-32 sm:!h-32"
+                />
+              </div>
+              <Avatar className="size-28 sm:size-32 border border-hairline shadow-sm shrink-0">
+                <AvatarImage alt={data?.name} src={data?.avatarUrl} className="object-cover object-top" />
+                <AvatarFallback className="text-xl font-semibold">{data?.initials}</AvatarFallback>
+              </Avatar>
+            </div>
           </BlurFade>
         </div>
       </section>
@@ -388,9 +447,9 @@ export default function Page() {
               </h2>
               <Dialog>
                 <DialogTrigger asChild>
-                  <button className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl border border-hairline bg-card text-[12px] font-medium text-foreground hover:border-primary/40 hover:text-primary hover:shadow-sm hover:shadow-primary/10 transition-all cursor-pointer">
+                  <button className="glass-panel flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-[12px] font-medium text-foreground hover:text-primary hover:border-primary/40 transition-all cursor-pointer active:scale-95">
                     <LayoutGrid className="size-3.5" />
-                    {s("viewAll")}
+                    <span>{s("viewAll")}</span>
                   </button>
                 </DialogTrigger>
                 <DialogContent className="max-h-[85vh] overflow-y-auto">
@@ -510,13 +569,13 @@ export default function Page() {
                   />
                 </div>
                 <div className="flex justify-end pt-1">
-                  <button
+                  <Button
                     type="submit"
-                    className="bg-primary text-primary-foreground font-semibold text-[14px] px-6 py-2.5 rounded-xl shadow-md shadow-primary/20 hover:shadow-lg hover:shadow-primary/30 hover:bg-primary/90 active:scale-[0.98] transition-all flex items-center gap-2 cursor-pointer group"
+                    className="glass-panel text-foreground hover:text-primary hover:border-primary/40 font-medium text-sm rounded-full px-6 py-2.5 transition-all duration-300 flex items-center gap-2 cursor-pointer group active:scale-95"
                   >
                     <span>{s("sendMessage")}</span>
                     <Send className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
-                  </button>
+                  </Button>
                 </div>
               </form>
             </div>
@@ -534,13 +593,16 @@ export default function Page() {
             <p className="text-[15px] text-ink-muted max-w-md mx-auto mb-6 leading-[1.33]">
               {s("downloadCVDescription")}
             </p>
-            <Button
-              ref={btnRef}
-              onClick={handlerDownloadCV}
-              className="bg-primary hover:bg-primary-active text-white rounded-full font-medium active:scale-90 transition-all"
-            >
-              {a("Download CV")} <Send className="ml-2 h-4 w-4" />
-            </Button>
+            <div className="flex justify-center">
+              <Button
+                ref={btnRef}
+                onClick={handlerDownloadCV}
+                className="glass-panel mx-auto text-foreground hover:text-primary hover:border-primary/40 font-medium text-sm rounded-full px-8 py-3 transition-all duration-300 inline-flex items-center justify-center gap-2.5 cursor-pointer shadow-lg active:scale-95"
+              >
+                <span>{a("Download CV")}</span>
+                <Download className="h-4 w-4" />
+              </Button>
+            </div>
           </div>
         </BlurFade>
       </section>

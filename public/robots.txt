@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://cv.thangnguyen.io.vn/sitemap.xml

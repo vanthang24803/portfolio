@@ -13,7 +13,7 @@ import { DATA } from "@/data/resume";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
 import { LanguageToggle } from "@/components/language-toggle";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "@/components/locale-provider";
 import { DownloadCV } from "@/components/download-cv";
 import { SettingsPanel } from "@/components/settings-panel";
 

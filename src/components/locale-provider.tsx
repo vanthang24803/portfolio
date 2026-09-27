@@ -1,35 +1,60 @@
 "use client";
 
-import { NextIntlClientProvider, useTranslations } from "next-intl";
 import { createContext, useContext, useState, useEffect, type ReactNode } from "react";
 import enMessages from "@/messages/en.json";
 import jaMessages from "@/messages/ja.json";
 
-type Locale = "en" | "ja";
-const MESSAGES: Record<Locale, typeof enMessages> = { en: enMessages, ja: jaMessages as any };
+export type Locale = "en" | "ja";
+const MESSAGES: Record<Locale, any> = { en: enMessages, ja: jaMessages };
 
 interface LocaleCtx {
   locale: Locale;
   setLocale: (l: Locale) => void;
+  messages: any;
 }
 
-const LocaleContext = createContext<LocaleCtx>({ locale: "en", setLocale: () => {} });
+const LocaleContext = createContext<LocaleCtx>({
+  locale: "en",
+  setLocale: () => {},
+  messages: enMessages,
+});
+
+export function useClientLocale() {
+  return useContext(LocaleContext);
+}
+
+export function useLocale() {
+  const { locale } = useClientLocale();
+  return locale;
+}
+
+export function useTranslations(namespace?: string) {
+  const { messages } = useClientLocale();
+  return (key: string) => {
+    if (namespace && messages && messages[namespace]) {
+      return messages[namespace][key] ?? key;
+    }
+    return messages?.[key] ?? key;
+  };
+}
 
 function TitleSync({ locale }: { locale: Locale }) {
   const t = useTranslations("Metadata");
   useEffect(() => {
-    document.title = t("title");
-    document.documentElement.lang = locale;
+    if (typeof document !== "undefined") {
+      document.title = t("title");
+      document.documentElement.lang = locale;
+    }
   }, [t, locale]);
   return null;
 }
 
 export function ClientLocaleProvider({
   children,
-  initialLocale,
+  initialLocale = "en",
 }: {
   children: ReactNode;
-  initialLocale: string;
+  initialLocale?: string;
 }) {
   const [locale, setLocaleState] = useState<Locale>(
     (initialLocale === "ja" ? "ja" : "en") as Locale
@@ -45,16 +70,14 @@ export function ClientLocaleProvider({
     localStorage.setItem("locale", l);
   };
 
+  const messages = MESSAGES[locale] || enMessages;
+
   return (
-    <LocaleContext.Provider value={{ locale, setLocale }}>
-      <NextIntlClientProvider key={locale} locale={locale} messages={MESSAGES[locale]} timeZone={locale === "ja" ? "Asia/Tokyo" : "Asia/Ho_Chi_Minh"}>
-        <TitleSync locale={locale} />
-        {children}
-      </NextIntlClientProvider>
+    <LocaleContext.Provider value={{ locale, setLocale, messages }}>
+      <TitleSync locale={locale} />
+      {children}
     </LocaleContext.Provider>
   );
 }
 
-export function useClientLocale() {
-  return useContext(LocaleContext);
-}
+export { ClientLocaleProvider as NextIntlClientProvider };

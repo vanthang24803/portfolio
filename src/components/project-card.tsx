@@ -101,7 +101,7 @@ export function ProjectCard({
               const IconComponent = Icons[linkItem.icon as keyof typeof Icons];
               return (
                 <Link key={idx} href={linkItem.href || "#"} target="_blank">
-                  <span className="inline-flex items-center gap-1.5 rounded-md bg-canvas-soft border border-hairline px-2.5 py-1 text-[11px] font-medium text-ink-secondary hover:bg-muted transition-colors">
+                  <span className="glass-panel inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-[11px] font-medium text-foreground hover:text-primary hover:border-primary/40 transition-all active:scale-95">
                     {IconComponent && <IconComponent className="size-3" />}
                     {linkItem.type}
                   </span>
