@@ -1,6 +1,5 @@
 "use client";
 
-import { PageMascot } from "@/components/page-mascot";
 
 import BlurFade from "@/components/magicui/blur-fade";
 import BlurFadeText from "@/components/magicui/blur-fade-text";
@@ -238,11 +237,6 @@ export default function Page() {
 
   return (
     <>
-      {/* Fixed Mascot on the left margin (wide screens) */}
-      <aside className="hidden xl:flex fixed top-28 left-[calc(50%-530px)] z-30 flex-col items-center select-none pointer-events-auto">
-        <PageMascot size={110} />
-      </aside>
-
       {/* Fixed TOC sidebar — visible only on wide screens */}
       <aside className="hidden xl:flex fixed top-1/2 -translate-y-1/2 left-[calc(50%+420px)] flex-col gap-1 w-36">
         <p className="text-[10px] font-semibold tracking-[0.08em] uppercase text-muted-foreground mb-2 px-2">
@@ -313,14 +307,7 @@ export default function Page() {
             />
           </div>
           <BlurFade delay={BLUR_FADE_DELAY}>
-            <div className="flex items-center justify-start sm:justify-end gap-4">
-              {/* Mascot parallel (// song song) with avatar on mobile & tablet */}
-              <div className="xl:hidden">
-                <PageMascot
-                  size={112}
-                  mascotClassName="!w-28 !h-28 sm:!w-32 sm:!h-32"
-                />
-              </div>
+            <div className="flex items-center justify-start sm:justify-end">
               <Avatar className="size-28 sm:size-32 border border-hairline shadow-sm shrink-0">
                 <AvatarImage alt={data?.name} src={data?.avatarUrl} className="object-cover object-top" />
                 <AvatarFallback className="text-xl font-semibold">{data?.initials}</AvatarFallback>

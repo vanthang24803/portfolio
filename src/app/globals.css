@@ -3,25 +3,25 @@
 
 @layer base {
     :root {
-      /* Notion canvas */
-      --background: 30 9% 96%;
-      --foreground: 0 0% 0%;
+      /* Clean crisp canvas */
+      --background: 0 0% 100%;
+      --foreground: 0 0% 9%;
 
-      /* Notion-specific semantic tokens */
+      /* Semantic tokens */
       --canvas: 0 0% 100%;
-      --canvas-soft: 30 9% 96%;
-      --hairline: 0 0% 90%;
-      --ink: 0 0% 0%;
-      --ink-secondary: 27 5% 18%;
-      --ink-muted: 27 5% 37%;
-      --ink-faint: 25 5% 63%;
+      --canvas-soft: 210 20% 98%;
+      --hairline: 220 13% 91%;
+      --ink: 0 0% 9%;
+      --ink-secondary: 215 16% 28%;
+      --ink-muted: 215 16% 47%;
+      --ink-faint: 215 16% 65%;
 
-      /* Surface (white cards on warm canvas) */
+      /* Surface */
       --card: 0 0% 100%;
-      --card-foreground: 0 0% 0%;
+      --card-foreground: 0 0% 9%;
 
       --popover: 0 0% 100%;
-      --popover-foreground: 0 0% 0%;
+      --popover-foreground: 0 0% 9%;
 
       /* Notion Blue — single structural accent */
       --primary: 208 100% 44%;
@@ -33,18 +33,18 @@
       --secondary-foreground: 0 0% 100%;
 
       /* Muted / canvas-soft */
-      --muted: 30 9% 96%;
-      --muted-foreground: 27 5% 37%;
+      --muted: 210 20% 98%;
+      --muted-foreground: 215 16% 47%;
 
-      --accent: 30 9% 96%;
-      --accent-foreground: 0 0% 0%;
+      --accent: 210 20% 96%;
+      --accent-foreground: 0 0% 9%;
 
       --destructive: 0 84.2% 60.2%;
       --destructive-foreground: 0 0% 98%;
 
       /* Hairline border */
-      --border: 0 0% 90%;
-      --input: 0 0% 90%;
+      --border: 220 13% 91%;
+      --input: 220 13% 91%;
       --ring: 208 100% 44%;
 
       /* Border radius — feature-card default */
