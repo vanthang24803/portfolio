@@ -13,9 +13,9 @@ export function ClientLogos({ work, label }: { work: Work[]; label: string }) {
               href={client.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2.5 text-[15px] font-semibold text-ink-muted opacity-80 grayscale transition hover:text-foreground hover:opacity-100 hover:grayscale-0"
+              className="flex items-center gap-2.5 text-[15px] font-semibold text-ink-muted grayscale transition hover:text-foreground hover:grayscale-0"
             >
-              <img src={client.img} alt="" className="size-6 bg-white object-contain p-0.5" />
+              <img loading="lazy" src={client.img} alt="" className="size-6 bg-white object-contain p-0.5" />
               {client.name}
             </a>
           </li>

@@ -15,7 +15,7 @@ export function Bilingual({
   as: Tag = "span",
   className,
 }: {
-  render: (locale: Locale) => ReactNode;
+  render: (locale: Locale, shown: boolean) => ReactNode;
   as?: "span" | "div";
   className?: string;
 }) {
@@ -23,8 +23,14 @@ export function Bilingual({
   return (
     <Tag className={cn("grid", className)}>
       {LOCALES.map((locale) => (
-        <Tag key={locale} lang={locale} className={cn("col-start-1 row-start-1 min-w-0", locale !== active && "invisible")}>
-          {render(locale)}
+        <Tag
+          key={locale}
+          lang={locale}
+          /* keeps the hidden translation out of search snippets */
+          data-nosnippet={locale === active ? undefined : true}
+          className={cn("col-start-1 row-start-1 min-w-0", locale !== active && "invisible")}
+        >
+          {render(locale, locale === active)}
         </Tag>
       ))}
     </Tag>

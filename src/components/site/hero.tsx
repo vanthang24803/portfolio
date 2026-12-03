@@ -5,18 +5,20 @@ import { DATA } from "@/data/resume";
 import { COPY, CV_PATH } from "@/data/site-copy";
 import { cn } from "@/lib/utils";
 
-function Intro({ locale }: { locale: Locale }) {
+function Intro({ locale, shown }: { locale: Locale; shown: boolean }) {
   const copy = COPY[locale];
   const { email, tel } = DATA.contact;
   const company = DATA.work[0];
+  /* the hidden translation only reserves space, so it must not add a second <h1> */
+  const Heading = shown ? "h1" : "p";
 
   return (
     <>
-      <h1 className={cn("text-balance font-medium tracking-[-0.04em] [word-break:auto-phrase]", locale === "ja" ? "text-[26px] sm:text-[33px]" : "text-[32px] sm:text-[42px]", "leading-[1.18] sm:leading-[1.18]")}>
+      <Heading className={cn("text-balance font-medium tracking-[-0.04em] [word-break:auto-phrase]", locale === "ja" ? "text-[26px] sm:text-[33px]" : "text-[32px] sm:text-[42px]", "leading-[1.18] sm:leading-[1.18]")}>
         {copy.hero.title.split(/(e-wallets)/).map((part, i) => (
           <span key={i} className={i % 2 ? "whitespace-nowrap" : undefined}>{part}</span>
         ))}
-      </h1>
+      </Heading>
       <div className={cn("mt-8 space-y-5 text-ink-muted", locale === "ja" ? "text-[15px]" : "text-[17px]", "leading-[1.6]")}>
         <p>
           {copy.hero.roleBefore}
@@ -61,7 +63,7 @@ function Intro({ locale }: { locale: Locale }) {
 export function Hero() {
   return (
     <section className="grid items-center gap-12 border-b border-hairline px-6 py-16 lg:grid-cols-[minmax(0,1fr)_auto] lg:px-8 lg:py-16">
-      <Bilingual as="div" className="max-w-2xl" render={(locale) => <Intro locale={locale} />} />
+      <Bilingual as="div" className="max-w-2xl" render={(locale, shown) => <Intro locale={locale} shown={shown} />} />
 
       {/* Desktop only: phones and tablets get no photo and, thanks to the media query, never download it */}
       <picture className="hidden [@media(min-width:1024px)_and_(hover:hover)_and_(pointer:fine)]:block">
@@ -69,8 +71,8 @@ export function Hero() {
         <img
           src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
           alt={DATA.name}
-          width={1080}
-          height={1440}
+          width={640}
+          height={853}
           className="mr-8 aspect-[3/4] h-auto w-72 bg-muted object-cover"
         />
       </picture>

@@ -87,7 +87,7 @@ export const DATA = {
             {
               name: "Momoney",
               href: "https://www.mo.com.mm/momoney/",
-              img: "/cowork/momoney.svg",
+              img: "/cowork/momoney.png",
             },
           ],
           badges: [
@@ -162,7 +162,7 @@ export const DATA = {
             },
             {
               name: "McKinsey",
-              img: "/cowork/mck.ico",
+              img: "/cowork/mck.png",
               href: "https://www.mckinsey.com/",
             },
           ],
@@ -388,7 +388,7 @@ export const DATA_JP = {
             {
               name: "Momoney",
               href: "https://www.mo.com.mm/momoney/",
-              img: "/cowork/momoney.svg",
+              img: "/cowork/momoney.png",
             },
           ],
           badges: ["Sails.js", "MongoDB", "Next.js", "Golang", "NestJS"],
@@ -462,7 +462,7 @@ export const DATA_JP = {
             },
             {
               name: "McKinsey",
-              img: "/cowork/mck.ico",
+              img: "/cowork/mck.png",
               href: "https://www.mckinsey.com/",
             },
           ],

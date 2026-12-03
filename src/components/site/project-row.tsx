@@ -64,7 +64,7 @@ export function ProjectRow({
                   <dd className="flex flex-col items-start gap-2">
                     {project.client.map((client) => (
                       <a key={client.name} href={client.href} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-ink-muted transition-colors hover:text-foreground">
-                        <img src={client.img} alt="" className="size-5 bg-white object-contain p-0.5" />
+                        <img loading="lazy" src={client.img} alt="" className="size-5 bg-white object-contain p-0.5" />
                         {client.name}
                       </a>
                     ))}
