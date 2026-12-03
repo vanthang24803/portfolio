@@ -1,498 +1,360 @@
 ---
 version: alpha
-name: Notion Analysis
-description: An analysis of Notion's design language — a warm, paper-calm productivity system built on an off-white canvas, near-black Inter type, and a single confident blue, punctuated by a playful multi-color sticker palette that does all the personality work while the chrome stays quiet.
+name: Portfolio — Paper and Ink
+description: The design system of Thang Nguyen's portfolio. A framed page of warm white paper, warm black ink and one hairline, with square corners and no shadows. Colour and motion live inside the illustrations; the chrome around them stays quiet. The style takes its cues from laravel.com, drawn with original compositions.
 
 colors:
-  primary: "#0075de"
-  primary-active: "#005bab"
-  secondary: "#213183"
-  on-primary: "#ffffff"
-  canvas: "#ffffff"
-  canvas-soft: "#f6f5f4"
-  surface: "#ffffff"
-  ink: "#000000"
-  ink-secondary: "#31302e"
-  ink-muted: "#615d59"
-  ink-faint: "#a39e98"
-  hairline: "#e6e6e6"
-  accent-sky: "#62aef0"
-  accent-purple: "#d6b6f6"
-  accent-purple-deep: "#391c57"
-  accent-pink: "#ff64c8"
-  accent-orange: "#dd5b00"
-  accent-orange-deep: "#793400"
-  accent-teal: "#2a9d99"
-  accent-green: "#1aae39"
-  accent-brown: "#523410"
+  background: "#fdfdfc"
+  surface-soft: "#f3f3f1"
+  hairline: "#e8e8e3"
+  input: "#deded8"
+  ink: "#20201d"
+  ink-secondary: "#484742"
+  ink-muted: "#6b6b66"
+  ink-faint: "#969692"
+  primary: "#20201d"
+  primary-active: "#413f3a"
+  on-primary: "#fdfdfc"
+  focus-ring: "#0a58ff"
+  art-blue: "#006aff"
+  art-red: "#f53003"
+  art-red-night: "#8e1a0c"
+  art-black: "#11110f"
+  art-olive: "#7f8649"
+  art-hatch-blue: "#004cff"
+
+colors-dark:
+  background: "#121211"
+  surface-soft: "#20201e"
+  popover: "#1a1a19"
+  hairline: "#2d2d2a"
+  input: "#3a3a36"
+  ink: "#efefec"
+  ink-secondary: "#cac9c4"
+  ink-muted: "#a3a39e"
+  ink-faint: "#797872"
+  primary: "#efefec"
+  primary-active: "#d1d1c7"
+  on-primary: "#121211"
+  focus-ring: "#4d85ff"
 
 typography:
-  display-1:
-    fontFamily: NotionInter
-    fontSize: 64px
-    fontWeight: 700
-    lineHeight: 1.0
-    letterSpacing: -2.125px
-  display-2:
-    fontFamily: NotionInter
-    fontSize: 54px
-    fontWeight: 700
-    lineHeight: 1.04
-    letterSpacing: -1.875px
-  heading-1:
-    fontFamily: NotionInter
-    fontSize: 40px
-    fontWeight: 700
-    lineHeight: 1.1
-    letterSpacing: -1px
-  heading-2:
-    fontFamily: NotionInter
-    fontSize: 26px
-    fontWeight: 700
-    lineHeight: 1.23
-    letterSpacing: -0.625px
-  heading-3:
-    fontFamily: NotionInter
-    fontSize: 22px
-    fontWeight: 700
-    lineHeight: 1.27
-    letterSpacing: -0.25px
+  fontFamily: "Instrument Sans, Noto Sans JP, ui-sans-serif, system-ui, sans-serif"
+  headline:
+    fontSize: 42px
+    fontSizeMobile: 32px
+    fontSizeJa: 33px
+    fontSizeJaMobile: 26px
+    fontWeight: 500
+    lineHeight: 1.18
+    letterSpacing: -0.04em
+  figure:
+    fontSize: 28px
+    fontWeight: 500
+    letterSpacing: -0.03em
+  section-heading:
+    fontSize: 24px
+    fontWeight: 500
+    lineHeight: 1.3
+    letterSpacing: -0.025em
+  lead:
+    fontSize: 17px
+    fontSizeJa: 15px
+    fontWeight: 400
+    lineHeight: 1.6
   title:
-    fontFamily: NotionInter
-    fontSize: 20px
-    fontWeight: 600
-    lineHeight: 1.4
-    letterSpacing: -0.125px
-  body-md:
-    fontFamily: NotionInter
-    fontSize: 16px
-    fontWeight: 400
-    lineHeight: 1.5
-    letterSpacing: 0
-  body-sm:
-    fontFamily: NotionInter
-    fontSize: 15px
-    fontWeight: 400
-    lineHeight: 1.33
-    letterSpacing: 0
-  button:
-    fontFamily: NotionInter
     fontSize: 16px
     fontWeight: 500
-    lineHeight: 1.5
-    letterSpacing: 0
-  caption:
-    fontFamily: NotionInter
+  body:
     fontSize: 14px
     fontWeight: 400
-    lineHeight: 1.43
-    letterSpacing: 0
-  eyebrow:
-    fontFamily: NotionInter
+    lineHeight: 1.625
+  button:
+    fontSize: 14px
+    fontWeight: 500
+  small:
+    fontSize: 13px
+  tag:
     fontSize: 12px
-    fontWeight: 600
-    lineHeight: 1.33
-    letterSpacing: 0.125px
+  art-label:
+    fontFamily: ui-monospace
+    fontSize: 10px
+    textTransform: uppercase
+    letterSpacing: 0.08em
 
 rounded:
-  xs: 4px
-  sm: 5px
-  md: 8px
-  lg: 12px
-  xl: 16px
+  none: 0px
   full: 9999px
 
 spacing:
-  xxs: 4px
-  xs: 8px
-  sm: 12px
-  md: 16px
-  lg: 24px
-  xl: 28px
-  xxl: 32px
+  page-gutter: 24px
+  page-gutter-lg: 32px
+  section-y: 56px
+  section-y-lg: 64px
+  row-y: 16px
+  block: 40px
+
+layout:
+  frame-max-width: 1320px
+  header-height: 64px
+  side-nav-width: 160px
 
 components:
-  nav-bar:
-    backgroundColor: "{colors.canvas}"
-    textColor: "{colors.ink}"
-    typography: "{typography.body-sm}"
-    padding: 16px
-  button-primary:
+  button-solid:
     backgroundColor: "{colors.primary}"
     textColor: "{colors.on-primary}"
+    hoverColor: "{colors.primary-active}"
+    padding: 12px 20px
+    gap: 12px
+    rounded: "{rounded.none}"
     typography: "{typography.button}"
-    rounded: "{rounded.full}"
-  button-primary-pressed:
-    backgroundColor: "{colors.primary-active}"
-    textColor: "{colors.on-primary}"
-  button-secondary:
-    backgroundColor: "{colors.surface}"
+  link-quiet:
     textColor: "{colors.ink}"
+    hoverColor: "{colors.ink-muted}"
     typography: "{typography.button}"
+  link-inline:
+    textColor: "{colors.ink}"
+    underline: 1px "{colors.hairline}", offset 5px, turns ink on hover
+  tag:
+    backgroundColor: "{colors.surface-soft}"
+    textColor: "{colors.ink-muted}"
+    padding: 2px 8px
+    typography: "{typography.tag}"
+  field:
+    backgroundColor: transparent
+    border: 1px "{colors.input}"
+    focusBorder: "{colors.ink}"
+    padding: 10px 14px
+    rounded: "{rounded.none}"
+  language-flag:
+    size: 22px
     rounded: "{rounded.full}"
-  button-utility:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.ink}"
-    typography: "{typography.button}"
-    rounded: "{rounded.md}"
-    padding: 4px 14px
-  button-icon-circular:
-    backgroundColor: "rgba(0, 0, 0, 0.05)"
-    textColor: "{colors.on-primary}"
-    rounded: "{rounded.full}"
-  badge-pill:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.primary}"
-    typography: "{typography.eyebrow}"
-    rounded: "{rounded.full}"
-    padding: 4px 8px
-  feature-card:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.ink}"
-    typography: "{typography.body-md}"
-    rounded: "{rounded.lg}"
-    padding: 24px
-  feature-card-elevated:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.lg}"
-    padding: 24px
-  pricing-plan-card:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.ink}"
-    typography: "{typography.body-sm}"
-    rounded: "{rounded.md}"
-    padding: 24px
-  pricing-plan-card-featured:
-    backgroundColor: "{colors.canvas-soft}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.md}"
-    padding: 24px
-  text-input:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.ink}"
-    typography: "{typography.body-sm}"
-    rounded: "{rounded.xs}"
-    padding: 6px
-  hero-band:
-    backgroundColor: "{colors.secondary}"
-    textColor: "{colors.on-primary}"
-    typography: "{typography.display-1}"
-    padding: 32px
-  footer:
-    backgroundColor: "{colors.canvas-soft}"
-    textColor: "{colors.ink-secondary}"
-    typography: "{typography.caption}"
-    padding: 32px
-
-  # ─── Examples (illustrative) — auto-derived; resolve any TO_FILL markers below ───
-  ex-pricing-tier:
-    description: "Default Pricing tier card. Re-uses feature-card chrome with brand canvas-soft surface."
-    backgroundColor: "{colors.canvas-soft}"
-    textColor: "{colors.ink}"
-    borderColor: "{colors.hairline}"
-    rounded: "{rounded.xl}"
-    padding: "{spacing.lg}"
-  ex-pricing-tier-featured:
-    description: "Featured/highlighted tier — polarity-flipped surface (dark fill + light text in light mode, light fill + dark text in dark mode)."
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.on-primary}"
-    rounded: "{rounded.xl}"
-    padding: "{spacing.lg}"
-  ex-product-selector:
-    description: "What's Included summary card — re-purposed for SaaS / B2B verticals (NOT a literal product gallery)."
-    backgroundColor: "{colors.surface}"
-    rounded: "{rounded.xl}"
-    padding: "{spacing.lg}"
-  ex-cart-drawer:
-    description: "Subscription summary — re-purposed for SaaS / B2B (line items per add-on, not literal cart)."
-    backgroundColor: "{colors.surface}"
-    rounded: "{rounded.xl}"
-    padding: "{spacing.lg}"
-    item-divider: "{colors.hairline}"
-  ex-app-shell-row:
-    description: "Sidebar nav row inside the App Shell example. Active state uses brand primary as the indicator."
-    backgroundColor: "{colors.canvas}"
-    activeIndicator: "{colors.primary}"
-    rounded: "{rounded.sm}"
-    padding: "{spacing.sm} {spacing.md}"
-  ex-data-table-cell:
-    description: "Default data-table th + td chrome. Header uses mono-caps eyebrow typography; body uses body-sm."
-    headerBackground: "{colors.canvas-soft}"
-    headerTypography: "{typography.eyebrow}"
-    bodyTypography: "{typography.body-sm}"
-    cellPadding: "{spacing.sm} {spacing.md}"
-    rowBorder: "{colors.hairline}"
-  ex-auth-form-card:
-    description: "Sign-in / sign-up card. Re-uses feature-card chrome with text-input primitives inside."
-    backgroundColor: "{colors.surface}"
-    rounded: "{rounded.xl}"
-    padding: "{spacing.lg}"
-  ex-modal-card:
-    description: "Modal dialog surface — same chrome as feature-card with elevated shadow."
-    backgroundColor: "{colors.surface}"
-    rounded: "{rounded.xl}"
-    padding: "{spacing.lg}"
-  ex-empty-state-card:
-    description: "Empty-state illustration frame."
-    backgroundColor: "{colors.canvas-soft}"
-    rounded: "{rounded.xl}"
-    padding: "{spacing.xxl}"
-    captionTypography: "{typography.body-md}"
-  ex-toast:
-    description: "Toast notification surface — feature-card shape + medium shadow."
-    backgroundColor: "{colors.surface}"
-    rounded: "{rounded.xl}"
-    padding: "{spacing.sm} {spacing.md}"
-    typography: "{typography.body-sm}"
-
+  hero-photo:
+    aspectRatio: 3/4
+    width: 288px
 ---
-
 
 ## Overview
 
-Notion looks like a well-organized desk in good daylight. The dominant surface is not pure white but a warm, paper-soft off-white — `{colors.canvas-soft}` (#f6f5f4) — that takes the clinical edge off the screen and makes long pages feel like a document rather than an app. Type is set in `NotionInter` (a tuned Inter) in near-black `{colors.ink}` at large, tightly-tracked weights, so headlines read as confident statements with very little letter-spacing slack at display sizes (`{typography.display-1}` pulls −2.125px of tracking at 64px). The whole system whispers in greys and blacks, then says exactly one thing in colour: a single, dependable blue, `{colors.primary}` (#0075de), reserved almost entirely for the primary call-to-action and inline links.
+This is a CV that reads like a product page. The frame is paper: warm white, warm black text, thin rules that divide the page into cells. Nothing in the chrome competes for attention. The colour sits in two sets of hand-built illustrations, and they only move when someone points at them.
 
-Against that quiet chrome, Notion lets a **playful multi-colour sticker palette** carry all of the brand's personality — purple, pink, orange, teal, green and sky-blue appear as small illustrated blocks, app-icon stickers, and category dots scattered through the marketing pages. These colours never structure the layout or paint a CTA; they decorate. The discipline is deliberate: the interface stays monochrome-plus-blue so the content (and the cheerful illustrations) can breathe. The one exception to the bright daylight is the homepage hero, which inverts into a deep indigo "night" band (`{colors.secondary}`) with white type and glowing sticker constellations — a single dark island in an otherwise light document.
+The look takes its cues from [laravel.com](https://laravel.com): the framed column, the flat saturated illustration cards, the ruled drafting paper, the hover behaviour. The compositions, wordmark, and fonts are this site's own. Do not copy Laravel's illustrations, logos, or typefaces into it.
 
-Surfaces are defined by hairlines and the faintest layered shadows rather than heavy elevation. Cards round at a friendly 12px (`{rounded.lg}`), the marketing CTAs are fully-pill-shaped (`{rounded.full}`), and utility buttons round at a tighter 8px (`{rounded.md}`). Nothing is loud; the brand's character comes from restraint plus one well-placed splash of joy.
+Four ideas hold it together:
 
-**Key Characteristics:**
-- Warm paper-soft canvas `{colors.canvas-soft}` over pure white, never clinical
-- Near-black `{colors.ink}` `NotionInter` type with tight negative tracking at display sizes (`{typography.display-1}`)
-- Exactly one structural accent — Notion blue `{colors.primary}` — reserved for CTAs and links
-- A decorative-only multi-colour sticker palette (`{colors.accent-purple}`, `{colors.accent-pink}`, `{colors.accent-orange}`, `{colors.accent-teal}`, `{colors.accent-green}`, `{colors.accent-sky}`) that adds personality without ever painting structure
-- Pill-shaped marketing CTAs (`{rounded.full}`) contrasted with 8px utility buttons (`{rounded.md}`)
-- Elevation by hairline + barely-there layered shadow, not heavy drop-shadows
-- A single dark indigo hero "night" band (`{colors.secondary}`) inverting the otherwise daylight page rhythm
+- **Rules, not boxes.** Hairlines separate content. No shadows, no floating cards.
+- **Square corners.** The language flag is the one circle.
+- **Ink is the action colour.** The solid button is black on light and white on dark. Blue is reserved for art and the focus ring.
+- **Art is data about the work.** Each illustration depicts the system or figure next to it.
 
 ## Colors
 
-> Source pages analysed: the Notion home page plus Pricing, Enterprise, Product (AI), Product (Agents), and Startups. Every secondary page resolved to the same core palette — Notion runs one tightly-scoped system across the marketing site.
+Values are defined as HSL CSS variables in `src/app/globals.css`; the hex values above are their equivalents. Use the Tailwind names (`bg-background`, `text-ink-muted`, `border-hairline`) so dark mode follows automatically.
 
-### Brand & Accent
-- **Notion Blue** (`{colors.primary}` — #0075de): the single structural accent. Primary CTA fill ("Get Notion free"), inline link colour, active-tab and focus signal. This is the only colour that ever paints an action.
-- **Pressed Blue** (`{colors.primary-active}` — #005bab): the darker press state of the primary CTA.
-- **Deep Indigo** (`{colors.secondary}` — #213183): the dark hero "night" band background and its sticker-constellation field; a deep brand-blue used for full-bleed inverted sections.
+### Paper and ink
 
-The remaining colours form Notion's **decorative sticker palette** — they appear only as illustrated blocks, app stickers and category dots, never as CTAs or structural fills:
-- **Sticker Sky** (`{colors.accent-sky}` — #62aef0)
-- **Sticker Purple** (`{colors.accent-purple}` — #d6b6f6) / **Deep Purple** (`{colors.accent-purple-deep}` — #391c57)
-- **Sticker Pink** (`{colors.accent-pink}` — #ff64c8)
-- **Sticker Orange** (`{colors.accent-orange}` — #dd5b00) / **Deep Orange** (`{colors.accent-orange-deep}` — #793400)
-- **Sticker Teal** (`{colors.accent-teal}` — #2a9d99)
-- **Sticker Green** (`{colors.accent-green}` — #1aae39)
-- **Sticker Brown** (`{colors.accent-brown}` — #523410)
+| Role | Token | Use |
+| --- | --- | --- |
+| Page | `background` | The only page surface |
+| Soft fill | `muted` (`surface-soft`) | Tags, image placeholders |
+| Rule | `hairline` | Every divider and frame edge |
+| Text | `foreground` / `ink` | Headings, names, links |
+| Secondary text | `ink-muted` | Paragraphs, roles, navigation |
+| Tertiary text | `ink-faint` | Dates, sources, section subtitles, icons |
 
-### Surface
-- **White** (`{colors.canvas}` / `{colors.surface}` — #ffffff): card and panel surfaces, nav bar, form fields.
-- **Warm Paper** (`{colors.canvas-soft}` — #f6f5f4): the signature page canvas and the footer band — a warm off-white that gives the whole site its document-like calm.
-- **Hairline** (`{colors.hairline}` — #e6e6e6): 1px card borders and dividers, a black-at-10%-on-white blend kept solid for token reuse.
+`ink-faint` has a contrast of about 2.9:1 on the light page and 4.2:1 on the dark one. Keep it for information that is secondary. Never use it for a paragraph or the only label of a control.
 
-### Text
-- **Ink** (`{colors.ink}` — #000000): primary headings and body text (rendered at ~95% alpha for a soft true-black).
-- **Warm Charcoal** (`{colors.ink-secondary}` — #31302e): secondary body copy and footer text.
-- **Stone** (`{colors.ink-muted}` — #615d59): supporting / muted copy.
-- **Ash** (`{colors.ink-faint}` — #a39e98): captions, metadata, placeholder text.
+### Illustration surfaces
 
-### Semantic
-Notion's marketing surfaces do not expose a dedicated error/success palette in the system chrome — status is carried by the sticker palette (e.g. `{colors.accent-green}` for affirmative ticks) rather than a separate semantic ramp.
+| Token | Illustration | Subject |
+| --- | --- | --- |
+| `art-blue` | Ledger volumes | Digital wallet core |
+| `art-red` (hover `art-red-night`) | Two banks and packets in flight | Interbank transfer |
+| `art-black` | Lattice of accounts | E-wallet |
+| `art-olive` | Event pipeline | AI context engine |
+| `art-hatch-blue` | Hatched line art | The three result figures |
+
+These colours do not change between light and dark, and they are never used for text, buttons, or borders in the chrome.
+
+### Theme
+
+Light is the default. The reader can switch to dark from the header; the site does not follow the system setting.
 
 ## Typography
 
-### Font Family
-The entire system is set in **`NotionInter`** — Notion's tuned cut of Inter — with a fallback stack of `Inter, -apple-system, system-ui, "Segoe UI", Helvetica, Arial`. A single family carries everything from 64px display headlines to 12px eyebrows; there is no serif, no monospace display face. OpenType `lnum` (lining numerals) and `locl` features are enabled on body and heading roles.
+**Instrument Sans** for Latin text and **Noto Sans JP** for Japanese, loaded from Google Fonts in weights 400, 500, and 600.
 
-### Hierarchy
-
-| Token | Size | Weight | Line Height | Letter Spacing | Use |
-|---|---|---|---|---|---|
-| `{typography.display-1}` | 64px | 700 | 1.0 | −2.125px | Hero headline ("Meet the night shift") |
-| `{typography.display-2}` | 54px | 700 | 1.04 | −1.875px | Large section headlines |
-| `{typography.heading-1}` | 40px | 700 | 1.1 | −1px | Section headlines ("Plans and features") |
-| `{typography.heading-2}` | 26px | 700 | 1.23 | −0.625px | Sub-section headings |
-| `{typography.heading-3}` | 22px | 700 | 1.27 | −0.25px | Card titles |
-| `{typography.title}` | 20px | 600 | 1.4 | −0.125px | Feature titles, callouts |
-| `{typography.body-md}` | 16px | 400 | 1.5 | 0 | Default body copy |
-| `{typography.body-sm}` | 15px | 400 | 1.33 | 0 | Dense body, table rows, nav |
-| `{typography.button}` | 16px | 500 | 1.5 | 0 | Button labels |
-| `{typography.caption}` | 14px | 400 | 1.43 | 0 | Captions, footnotes |
-| `{typography.eyebrow}` | 12px | 600 | 1.33 | +0.125px | Pill badges, small labels |
-
-### Principles
-Notion's type voice is **tight, heavy, and quiet-confident**. Headlines lean on weight 700 and aggressive negative tracking (more negative the larger the size) so display copy feels set, not stretched. Body copy stays at a comfortable 1.5 line-height for document readability. The contrast between a heavy 700 headline and a calm 400 body is the primary expressive lever — there is no decorative typography, only a clear hierarchy.
-
-### Note on Font Substitutes
-`NotionInter` is a proprietary tuning of the open-source **Inter** family — substitute Inter directly. To approximate Notion's display tightness, apply the negative letter-spacing values in the table above explicitly (Inter at default tracking will read looser than `NotionInter`).
+- Headings are weight **500** with tight tracking. 600 appears only in the wordmark and client names.
+- Section headings are one line of two tones: the title in ink, then a plain sentence in `ink-faint`, as in "Skills. The tools I reach for."
+- Paragraphs stay under about 75 characters a line; project bullet lists cap at 62.
+- Dates use tabular numerals.
+- Copy is sentence case. The mono uppercase `art-label` belongs to the result cards only; do not add eyebrows elsewhere.
 
 ## Layout
 
-### Spacing System
-- **Base unit**: 8px.
-- **Tokens (front matter)**: `{spacing.xxs}` 4px · `{spacing.xs}` 8px · `{spacing.sm}` 12px · `{spacing.md}` 16px · `{spacing.lg}` 24px · `{spacing.xl}` 28px · `{spacing.xxl}` 32px.
-- Card interior padding lands around `{spacing.lg}` (24px); utility buttons use a tight 4px/14px; form fields pad at `{spacing.xxs}`-scale 6px. Section gaps stack the larger steps.
+### Frame
 
-### Grid & Container
-Content is centred in a wide max-width column (~1080–1300px on desktop per the extracted breakpoints) with generous outer gutters. Feature sections alternate between full-width text blocks and 2-up / 3-up card grids; the pricing page widens to a 4-column plan table. The dark hero spans full-bleed edge to edge while body sections respect the centred container.
+The page is one column, at most 1320px wide, with a hairline on each side from 640px up. Every section ends in a hairline, so the page reads as a stack of cells.
 
-### Whitespace Philosophy
-Whitespace is the primary grouping device. Sections are separated by large vertical gaps rather than rules, and cards sit on the warm canvas with quiet hairlines instead of heavy frames. The effect is document-like: airy, scannable, and never crowded.
+```
+┌──────────────────────────────────────────────┐
+│ Thang Nguyen   Work Skills …   ⬤ ☼ ⌥  [CV]   │  sticky header, 64px
+├──────────────────────────────────────────────┤
+│ Headline, three short paragraphs    [photo]  │  hero
+├───────────┬───────────┬───────────┬──────────┤
+│  art      │  art      │  art      │  art     │  project strip
+│  name     │  name     │  name     │  name    │
+├───────────┴───────────┴───────────┴──────────┤
+│          client logos                        │
+├────────┬─────────────────────────────────────┤
+│ side   │ Work experience (expandable rows)   │
+│ nav    │ Results (three cards)               │
+│ 160px  │ Skills · Education · Contact        │
+├────────┴─────────────────────────────────────┤
+│ footer, four columns                         │
+└──────────────────────────────────────────────┘
+```
 
-### Responsive Strategy
+### Alignment and spacing
 
-#### Breakpoints
-| Name | Width | Key Changes |
-|---|---|---|
-| Wide | 1440px+ | Full multi-column grids, widest container |
-| Desktop | 1080–1300px | Standard centred container, 3-up card grids |
-| Tablet | 768–840px | Grids collapse to 2-up, nav begins condensing |
-| Mobile | ≤600px | Single-column stacks, hamburger nav, full-width CTAs |
+Everything is left aligned; only the client logos are centred on small screens. Sections use 24px side padding and 56px vertical, rising to 32px and 64px from 1024px.
 
-#### Touch Targets
-Pill CTAs (`button-primary`, `button-secondary`) and utility buttons (`button-utility`) carry comfortable tap padding; aim for a 44×44px minimum hit area on mobile by preserving vertical padding even as labels shrink.
+### Responsive behaviour
 
-#### Collapsing Strategy
-The top nav condenses to a hamburger below the tablet breakpoint; multi-column card grids collapse to a single stacked column; the pricing plan table reflows from 4 side-by-side columns into stacked plan cards. Section padding tightens but the warm-canvas rhythm is preserved.
+| Width | Change |
+| --- | --- |
+| below 640px | No side frame. Project strip is one column. Header CV button moves into the menu |
+| 640px | Frame appears. Project strip and footer gain columns. Results sit three across |
+| 768px | Work and certificate rows align into columns |
+| 1024px | Full navigation replaces the menu, side nav appears, project strip is four across |
 
-#### Image Behavior
-Product screenshots and illustration tiles sit inside rounded `{rounded.lg}` frames and scale fluidly within their grid cell. Sticker illustrations are small fixed-scale decorative assets that re-flow but do not crop.
+**The hero photo is desktop only.** It shows when the viewport is at least 1024px and the primary pointer is a mouse or trackpad, so phones and tablets never see or download it. It is a `<picture>` whose `<source>` carries the same media query as its visibility class; change both together.
 
-## Elevation & Depth
+## Elevation and depth
 
-| Level | Treatment | Use |
-|---|---|---|
-| 0 — Flat | Hairline border `{colors.hairline}`, no shadow | Default cards on the warm canvas |
-| 1 — Soft | Layered micro-shadow: `rgba(0,0,0,0.01) 0 0.175px 1.041px`, `0.02 0 0.8px 2.925px`, `0.027 0 2.025px 7.847px`, `0.04 0 4px 18px` | Raised feature cards, floating buttons |
-| 2 — Elevated | Deeper 5-stop stack ending in `rgba(0,0,0,0.05) 0 23px 52px` | Modals, popovers, the elevated white pill on the dark hero |
+The chrome is flat. Only two things sit above the page: the sticky header, a 95% opaque page colour with a backdrop blur, and the certificate dialog.
 
-Notion's elevation philosophy is **barely-there**: shadows are built from many near-transparent layers so surfaces feel gently lifted off the paper rather than dramatically dropped. Most cards rely on a hairline alone.
+Depth belongs to the art:
 
-### Decorative Depth
-The brand's real depth cue is **illustration**, not shadow. The dark indigo hero (`{colors.secondary}`) uses glowing sticker stickers and a starfield to create a sense of a lit night scene, and feature sections layer small colourful app-icon stickers over plain surfaces to add playful dimensionality. Colour-blocked illustration tiles (purple, pink, orange, teal headers on otherwise-white cards) provide visual rhythm.
+- **Lit faces.** Isometric boxes use a light top, a mid left face, and a dark right face, mostly as soft gradients.
+- **Grain.** A printed-paper noise tile sits over every illustration at 60% opacity in overlay blend.
+- **Drafting paper.** The blue card has an 80px ruling with 10px patches in two corners. Result cards have a dashed margin inset 12px and a patch of 12px grid.
 
 ## Shapes
 
-### Border Radius Scale
-
-| Token | Value | Use |
-|---|---|---|
-| `{rounded.xs}` | 4px | Form fields, small tags, inline chips |
-| `{rounded.sm}` | 5px | Menu items, list rows, status pills |
-| `{rounded.md}` | 8px | Utility / nav buttons, smaller cards |
-| `{rounded.lg}` | 12px | Feature cards, illustration frames, content tiles |
-| `{rounded.xl}` | 16px | Large containers, image wells |
-| `{rounded.full}` | 9999px | Marketing pill CTAs, badges, circular icon buttons |
-
-### Photography Geometry
-Product screenshots are framed in rounded `{rounded.lg}` / `{rounded.xl}` wells, typically full-bleed within their container with a hairline edge. Illustration tiles use colour-blocked header bands above white card bodies. Avatars and app-icon stickers are small, sometimes fully circular (`{rounded.full}`). There is no heavy art-direction crop — images scale within their rounded frame.
+Corners are square: buttons, fields, cards, logo frames, photo, dialog. The language flag is circular. `tailwind.config.ts` still defines a radius scale and an accent palette from the earlier design; the current page does not use them.
 
 ## Components
 
-> **No hover states documented.** Every spec below documents Default and Active/Pressed states only. Variants live as separate `components:` front-matter entries and are described in their own sub-blocks.
+### Header
 
-### Navigation
+Wordmark, four navigation links in equal 96px columns, then the language flag, theme toggle, GitHub, and a solid **Download CV** button. Below 1024px the links and tools fold into a menu.
 
-**`nav-bar`** — Top navigation
-- White surface `{colors.canvas}`, `{colors.ink}` link text at `{typography.body-sm}`, padding `{spacing.md}`. Sits as a slim sticky bar; left wordmark, centre product/solutions menu links, right "Log in" text link plus a `button-utility` "Get Notion free" CTA. Condenses to a hamburger below the tablet breakpoint.
+The flag shows the **language you will switch to**: Japan while reading English, the United Kingdom while reading Japanese.
 
-### Buttons
+### Hero
 
-**`button-primary`** — Primary CTA ("Get Notion free")
-- Background `{colors.primary}`, text `{colors.on-primary}`, type `{typography.button}`, fully pill-shaped `{rounded.full}`. The single blue action on any page.
-- Pressed state lives in `button-primary-pressed` (background `{colors.primary-active}`); marketing buttons also apply a brief `scale(0.9)` press transform.
+A headline that says what the person builds, three short paragraphs with inline links, a solid button, and a quiet link. The photo sits to the right, 288px wide at 3:4.
 
-**`button-primary-pressed`**
-- Background `{colors.primary-active}`, text `{colors.on-primary}` — the depressed state of the primary CTA.
+### Project strip
 
-**`button-secondary`** — Secondary CTA ("Request a demo")
-- White surface `{colors.surface}`, text `{colors.ink}`, type `{typography.button}`, pill `{rounded.full}`, carried by the soft Level-1 shadow. Pairs beside `button-primary` in the hero.
+Four equal cells. Each has an illustration 288px tall (320px from 1024px), the project name with a small globe, one sentence, and "Read details". The whole cell is a button that opens the matching row below and scrolls to it. On hover the name underlines, the globe turns, and the art wakes up.
 
-**`button-utility`** — Nav / plan-select button
-- White surface `{colors.surface}`, text `{colors.ink}`, type `{typography.button}`, tighter `{rounded.md}` (8px), padding `4px 14px`, 1px `{colors.hairline}` border. Used for the nav CTA and pricing plan-select buttons where the marketing pill would be too large.
+### Client logos
 
-**`button-icon-circular`** — Carousel / media control
-- Circular `{rounded.full}` control with a translucent `rgba(0,0,0,0.05)` fill and `{colors.on-primary}` glyph, used for slide and play/pause controls; applies a `scale(0.9)` press transform.
+Greyscale at 80% opacity; full colour on hover.
 
-### Cards & Containers
+### Side navigation
 
-**`feature-card`** — Content / feature card
-- White surface `{colors.surface}`, `{colors.ink}` text, `{typography.body-md}`, rounded `{rounded.lg}` (12px), padding `{spacing.lg}` (24px). The workhorse marketing card; often topped by a colour-blocked illustration band from the sticker palette. Default elevation is flat (hairline only).
+Sticky list of the sections. The current one is ink, weight 500, with a 2px ink bar on the rule.
 
-**`feature-card-elevated`** — Raised feature card
-- Same chrome as `feature-card` with the soft Level-1 layered shadow for cards that float above the canvas (testimonials, floating product panels).
+### Work and education rows
 
-**`pricing-plan-card`** — Pricing plan column
-- White surface `{colors.surface}`, `{colors.ink}` text, `{typography.body-sm}`, rounded `{rounded.md}` (8px), padding `{spacing.lg}`. A bordered column listing a plan's price and feature checklist, with a `button-utility` select action.
+A company or school header (logo in a hairline square, name, role, period), then one row per project. A row shows name, location, dates, and a plus or minus. Opening it animates the height over 300ms and reveals the bullet list beside the stack tags and clients. Closed content is `inert`. The first project is open on load.
 
-**`pricing-plan-card-featured`** — Highlighted plan column
-- Warm `{colors.canvas-soft}` fill to lift the recommended tier off the white siblings, same `{rounded.md}` shape and padding. Distinguished by surface tint rather than a coloured border.
+### Result cards
 
-### Inputs & Forms
+Blue cards with hatched line art, a mono label with a white block marker, and a large figure. Below: a one-line explanation and the source project. The middle card is taller, and from 640px up it also drops 40px. Clicking a card opens its source row.
 
-**`text-input`** — Text / number field
-- White surface `{colors.surface}`, `{colors.ink}` text, `{typography.body-sm}`, 1px `rgb(221,221,221)` border, rounded `{rounded.xs}` (4px), padding `6px`. Square-ish corners deliberately tighter than the pill CTAs. Focus adds the soft Level-1 shadow.
+### Skills
 
-### Signature Components
+A definition list: category on the left (160px), logos with names on the right. Logos drawn in black (Kafka, Next.js) are inverted in dark mode. The AWS logo is inline SVG so its wordmark follows the text colour. Remote devicon URLs are pinned to `v2.16.0`; do not use `@latest`.
 
-**`hero-band`** — Dark "night" hero
-- Full-bleed deep indigo `{colors.secondary}` band carrying `{typography.display-1}` white headline, sticker-constellation field, and a `button-primary` + `button-secondary` CTA pair. The single inverted dark island in an otherwise daylight page.
+### Certificates
 
-**`badge-pill`** — Eyebrow / category pill
-- White surface `{colors.surface}`, `{colors.primary}` text, `{typography.eyebrow}` (12px / 600), fully pill `{rounded.full}`, padding `4px 8px`. Small labels such as the pricing "Essential for staying organized" eyebrow and category tags.
+Rows with a "View certificate" link that opens a square dialog.
 
-**`footer`** — Site footer
-- Warm `{colors.canvas-soft}` band, `{colors.ink-secondary}` link text at `{typography.caption}`, padding `{spacing.xxl}`. Multi-column link directory closing every page.
+### Contact
 
-### Examples (illustrative)
+A three-field form that opens the reader's email app, followed by one row per channel.
 
-> Kit-mirror demonstration surfaces. Each `ex-*` entry references brand-native primitives so downstream consumers (`/preview-design`, `/generate-kit`) re-skin the same 10 surfaces consistently.
+### Footer
 
-**`ex-pricing-tier`** — Default Pricing tier card. Re-uses feature-card chrome with brand canvas-soft surface.
-- Properties: `backgroundColor`, `textColor`, `borderColor`, `rounded`, `padding`
+Name and tagline, then page links, contact links, and the two CV files.
 
-**`ex-pricing-tier-featured`** — Featured/highlighted tier — polarity-flipped surface (dark fill + light text in light mode, light fill + dark text in dark mode).
-- Properties: `backgroundColor`, `textColor`, `rounded`, `padding`
+### Favicon
 
-**`ex-product-selector`** — What's Included summary card — re-purposed for SaaS / B2B verticals (NOT a literal product gallery).
-- Properties: `backgroundColor`, `rounded`, `padding`
+Three isometric ledger slabs on `art-blue`: `public/favicon.svg`, plus a 180px `apple-touch-icon.png`.
 
-**`ex-cart-drawer`** — Subscription summary — re-purposed for SaaS / B2B (line items per add-on, not literal cart).
-- Properties: `backgroundColor`, `rounded`, `padding`, `item-divider`
+## Illustration
 
-**`ex-app-shell-row`** — Sidebar nav row inside the App Shell example. Active state uses brand primary as the indicator.
-- Properties: `backgroundColor`, `activeIndicator`, `rounded`, `padding`
+Both sets are generated in code from lists of boxes, so a new one is data, not an image file.
 
-**`ex-data-table-cell`** — Default data-table th + td chrome. Header uses mono-caps eyebrow typography; body uses body-sm.
-- Properties: `headerBackground`, `headerTypography`, `bodyTypography`, `cellPadding`, `rowBorder`
+| Set | File | Style |
+| --- | --- | --- |
+| Project cards | `src/components/site/project-art.tsx` | Solid isometric volumes, gradient faces, 17-unit grid |
+| Result cards | `src/components/site/results-art.tsx` | White outlines, each face ruled in its own direction, 13-unit grid |
 
-**`ex-auth-form-card`** — Sign-in / sign-up card. Re-uses feature-card chrome with text-input primitives inside.
-- Properties: `backgroundColor`, `rounded`, `padding`
+When adding one: draw the thing the project does (accounts, transfers, streams, load), give it one surface colour, keep one idea per card, and paint boxes back to front.
 
-**`ex-modal-card`** — Modal dialog surface — same chrome as feature-card with elevated shadow.
-- Properties: `backgroundColor`, `rounded`, `padding`
+## Motion
 
-**`ex-empty-state-card`** — Empty-state illustration frame.
-- Properties: `backgroundColor`, `rounded`, `padding`, `captionTypography`
+Illustrations **rest until the reader points at them** or focuses them with the keyboard. Motion eases in, and eases back to rest on leave. `use-hover-motion.ts` drives any element carrying a `data-motion` description:
 
-**`ex-toast`** — Toast notification surface — feature-card shape + medium shadow.
-- Properties: `backgroundColor`, `rounded`, `padding`, `typography`
+| Kind | Effect |
+| --- | --- |
+| `wave` | Volumes bob, staggered |
+| `travel` | Packets cross a lane and fade at both ends |
+| `glide` | Slabs slide out and back along a diagonal |
+| `pop` | Lit cubes appear one after another |
+| `dim` | Resting boxes fade so the lit ones read |
+| `sink` | The sun sets |
+| `scroll` | Event lanes run like a conveyor and keep their place |
+| `dash` | Connectors march |
+| `spin` | Globe meridians turn |
 
+Outside the art, motion is limited to boxes dropping in once on load (0.7s), rows opening, the red card darkening (700ms), chevrons nudging 4px, and colour transitions. With reduced motion set, the art stays still, scrolling is instant, and rows open without animation.
+
+## Bilingual layout
+
+The site is in English and Japanese, and **switching language must not make the page jump**.
+
+- `Bilingual` stacks both languages in one grid cell and shows one, so the box takes the longer size. It wraps the hero text, project cell text, and header CV button.
+- Navigation links sit in equal columns.
+- Japanese headline and lead are set smaller so line counts stay close.
+- `keepPlace` holds the section being read at the same height when longer content below the hero reflows.
+
+## Writing
+
+- The headline names the person; the rest speaks in the first person. Plain verbs, sentence case.
+- A button says what happens, and keeps that name everywhere: "Download CV".
+- Every figure shown on the page comes from the project descriptions in `src/data/resume.tsx`. Do not add numbers that are not there.
+- Page copy lives in `src/data/site-copy.ts`; update English and Japanese together.
 
 ## Do's and Don'ts
 
 ### Do
-- Reserve `{colors.primary}` for the primary action, inline links, and the active/focus signal — nothing decorative.
-- Keep the page on the warm `{colors.canvas-soft}` canvas; use pure white `{colors.surface}` for cards and fields to create gentle figure/ground.
-- Let the sticker palette (`{colors.accent-pink}`, `{colors.accent-teal}`, `{colors.accent-orange}`, …) live only in illustrations, icon tiles and category dots.
-- Set headlines in heavy `{typography.display-1}`/`{typography.heading-1}` with their negative tracking applied explicitly.
-- Use pill `{rounded.full}` for marketing CTAs and tighter `{rounded.md}` for nav/utility buttons — the contrast is intentional.
-- Define surfaces with `{colors.hairline}` and the barely-there Level-1 shadow rather than heavy drop-shadows.
-- Reserve the deep indigo `{colors.secondary}` "night" treatment for a single hero moment, not repeated bands.
+
+- Divide content with a hairline.
+- Use the ink tokens so both themes work.
+- Spend colour inside illustrations.
+- Make clickable cards real buttons or links, with a visible focus ring.
+- Check both languages and both themes after a layout change.
 
 ### Don't
-- Don't paint a CTA or structural fill in any sticker-palette colour — those are decoration only.
-- Don't introduce a second structural accent alongside `{colors.primary}`.
-- Don't put pill `{rounded.full}` radii on form fields — inputs stay tight at `{rounded.xs}` (4px).
-- Don't drop heavy shadows; Notion's elevation is many near-transparent layers, never a hard cast.
-- Don't set body copy in a heavy weight — keep 400 for readability and let weight 700 belong to headlines.
-- Don't place type on pure clinical white for full pages; the warm `{colors.canvas-soft}` is core to the brand calm.
+
+- Add shadows, rounded cards, or glass effects.
+- Add an accent colour to buttons or headings.
+- Loop animation that nobody asked for by hovering or focusing.
+- Add emoji as icons.
+- Give an illustration a meaning unrelated to the content beside it.
