@@ -38,12 +38,22 @@ export function useTranslations(namespace?: string) {
   };
 }
 
+const JA_FONT = "https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600&display=swap";
+
+/* Noto Sans JP is large, so it is only requested once someone reads in Japanese */
+function loadJapaneseFont() {
+  if (document.querySelector(`link[href="${JA_FONT}"]`)) return;
+  const link = Object.assign(document.createElement("link"), { rel: "stylesheet", href: JA_FONT });
+  document.head.appendChild(link);
+}
+
 function TitleSync({ locale }: { locale: Locale }) {
   const t = useTranslations("Metadata");
   useEffect(() => {
     if (typeof document !== "undefined") {
       document.title = t("title");
       document.documentElement.lang = locale;
+      if (locale === "ja") loadJapaneseFont();
     }
   }, [t, locale]);
   return null;

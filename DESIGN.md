@@ -11,7 +11,7 @@ colors:
   ink: "#20201d"
   ink-secondary: "#484742"
   ink-muted: "#6b6b66"
-  ink-faint: "#969692"
+  ink-faint: "#757570"
   primary: "#20201d"
   primary-active: "#413f3a"
   on-primary: "#fdfdfc"
@@ -32,7 +32,7 @@ colors-dark:
   ink: "#efefec"
   ink-secondary: "#cac9c4"
   ink-muted: "#a3a39e"
-  ink-faint: "#797872"
+  ink-faint: "#86857e"
   primary: "#efefec"
   primary-active: "#d1d1c7"
   on-primary: "#121211"
@@ -162,7 +162,7 @@ Values are defined as HSL CSS variables in `src/app/globals.css`; the hex values
 | Secondary text | `ink-muted` | Paragraphs, roles, navigation |
 | Tertiary text | `ink-faint` | Dates, sources, section subtitles, icons |
 
-`ink-faint` has a contrast of about 2.9:1 on the light page and 4.2:1 on the dark one. Keep it for information that is secondary. Never use it for a paragraph or the only label of a control.
+`ink-faint` has a contrast of about 4.5:1 on the light page and 5:1 on the dark one, the minimum for small text. Do not lighten it, and do not lower the opacity of text that uses the ink tokens.
 
 ### Illustration surfaces
 
@@ -182,7 +182,7 @@ Light is the default. The reader can switch to dark from the header; the site do
 
 ## Typography
 
-**Instrument Sans** for Latin text and **Noto Sans JP** for Japanese, loaded from Google Fonts in weights 400, 500, and 600.
+**Instrument Sans** for Latin text, self-hosted through `@fontsource-variable/instrument-sans` and preloaded. **Noto Sans JP** for Japanese comes from Google Fonts and is requested only once the reader switches to Japanese.
 
 - Headings are weight **500** with tight tracking. 600 appears only in the wordmark and client names.
 - Section headings are one line of two tones: the title in ink, then a plain sentence in `ink-faint`, as in "Skills. The tools I reach for."
@@ -262,7 +262,7 @@ Four equal cells. Each has an illustration 288px tall (320px from 1024px), the p
 
 ### Client logos
 
-Greyscale at 80% opacity; full colour on hover.
+Greyscale; full colour on hover.
 
 ### Side navigation
 
@@ -295,6 +295,14 @@ Name and tagline, then page links, contact links, and the two CV files.
 ### Favicon
 
 Three isometric ledger slabs on `art-blue`: `public/favicon.svg`, plus a 180px `apple-touch-icon.png`.
+
+### Share image
+
+`public/og.jpg`, 1200×630: name and role on paper, the photo on the right, and the four illustration surfaces as a strip along the bottom. Redraw it when the headline, role, or photo changes.
+
+### Images
+
+Logos are shown between 20px and 44px, so keep their files within 96px. Images below the hero load lazily.
 
 ## Illustration
 
@@ -330,6 +338,7 @@ Outside the art, motion is limited to boxes dropping in once on load (0.7s), row
 The site is in English and Japanese, and **switching language must not make the page jump**.
 
 - `Bilingual` stacks both languages in one grid cell and shows one, so the box takes the longer size. It wraps the hero text, project cell text, and header CV button.
+- Only the visible language renders the `<h1>`. The hidden copy is a paragraph marked `data-nosnippet`.
 - Navigation links sit in equal columns.
 - Japanese headline and lead are set smaller so line counts stay close.
 - `keepPlace` holds the section being read at the same height when longer content below the hero reflows.

@@ -20,7 +20,7 @@ export function Organization({
     <article className="border-b border-hairline">
       <header className="flex flex-wrap items-center gap-x-6 gap-y-3 pb-5">
         <a href={href} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-4">
-          <img src={logoUrl} alt="" className="size-11 border border-hairline bg-white object-contain p-1" />
+          <img loading="lazy" src={logoUrl} alt="" className="size-11 border border-hairline bg-white object-contain p-1" />
           <span>
             <h3 className="text-base font-medium group-hover:underline group-hover:underline-offset-4">{name}</h3>
             <span className="block text-sm text-ink-muted">{role}</span>

@@ -65,7 +65,7 @@ export function SkillIcon({ icon, name }: { icon: SkillIconType; name: string })
     return <Icon size={20} />;
   }
   if (err) return <span className="size-full flex items-center justify-center text-[9px] font-bold text-foreground/50">{name[0]}</span>;
-  return <img src={icon} alt={name} className="size-full object-contain" onError={() => setErr(true)} />;
+  return <img loading="lazy" src={icon} alt={name} className="size-full object-contain" onError={() => setErr(true)} />;
 }
 
 type SkillItem = { name: string; icon: SkillIconType; href: string };

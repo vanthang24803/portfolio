@@ -11,7 +11,7 @@ export function Certificates({ items, copy }: { items: Education[]; copy: SiteCo
         return (
           <li key={index} className="grid items-center gap-x-6 gap-y-2 border-t border-hairline py-4 first:border-t-0 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_11rem]">
             <a href={item.href} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-4">
-              <img src={item.logoUrl} alt="" className="size-8 border border-hairline bg-white object-contain p-0.5" />
+              <img loading="lazy" src={item.logoUrl} alt="" className="size-8 border border-hairline bg-white object-contain p-0.5" />
               <span className="text-sm font-medium group-hover:underline group-hover:underline-offset-4">{item.school}</span>
             </a>
             <span className="text-sm text-ink-muted">{item.degree}</span>
