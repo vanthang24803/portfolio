@@ -25,7 +25,7 @@ type Client = {
   img?: string;
 };
 
-type Project = {
+export type Project = {
   name: string;
   client: Client[];
   badges: string[];
@@ -35,7 +35,7 @@ type Project = {
   description: string[];
 };
 
-type Work = {
+export type Work = {
   company: string;
   title: string;
   href: string;
@@ -47,7 +47,7 @@ type Work = {
 
 type EducationProject = Project;
 
-type Education = {
+export type Education = {
   school: string;
   href: string;
   degree: string;

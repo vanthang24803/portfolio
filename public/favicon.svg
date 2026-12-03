@@ -1,3 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <text y=".9em" font-size="90">👋</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" fill="#006aff"/>
+  <g transform="translate(0 1.35)">
+  <path fill="#8cb8ff" d="M30 34.3L50.8 46.3V17.3L30 5.3Z"/>
+  <path fill="#06235c" d="M50.8 46.3L56 43.3V14.3L50.8 17.3Z"/>
+  <path fill="#fff" d="M30 5.3L50.8 17.3L56 14.3L35.2 2.3Z"/>
+  <path fill="#8cb8ff" d="M19 40.65L39.8 52.65V31.15L19 19.15Z"/>
+  <path fill="#06235c" d="M39.8 52.65L45 49.65V28.15L39.8 31.15Z"/>
+  <path fill="#fff" d="M19 19.15L39.8 31.15L45 28.15L24.2 16.15Z"/>
+  <path fill="#8cb8ff" d="M8 47L28.8 59V45L8 33Z"/>
+  <path fill="#06235c" d="M28.8 59L34 56V42L28.8 45Z"/>
+  <path fill="#fff" d="M8 33L28.8 45L34 42L13.2 30Z"/>
+  </g>
 </svg>

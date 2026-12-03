@@ -3,101 +3,80 @@
 
 @layer base {
     :root {
-      /* Clean crisp canvas */
-      --background: 0 0% 100%;
-      --foreground: 0 0% 9%;
+      /* Paper white, warm black, one hairline */
+      --background: 60 20% 99%;
+      --foreground: 45 6% 12%;
 
-      /* Semantic tokens */
-      --canvas: 0 0% 100%;
-      --canvas-soft: 210 20% 98%;
-      --hairline: 220 13% 91%;
-      --ink: 0 0% 9%;
-      --ink-secondary: 215 16% 28%;
-      --ink-muted: 215 16% 47%;
-      --ink-faint: 215 16% 65%;
+      --canvas: 60 20% 99%;
+      --canvas-soft: 60 9% 95%;
+      --hairline: 60 8% 90%;
+      --ink: 45 6% 12%;
+      --ink-secondary: 50 4% 27%;
+      --ink-muted: 60 2% 41%;
+      --ink-faint: 60 2% 58%;
 
-      /* Surface */
-      --card: 0 0% 100%;
-      --card-foreground: 0 0% 9%;
+      --card: 60 20% 99%;
+      --card-foreground: 45 6% 12%;
+      --popover: 60 20% 99%;
+      --popover-foreground: 45 6% 12%;
 
-      --popover: 0 0% 100%;
-      --popover-foreground: 0 0% 9%;
+      /* Solid actions are ink, not a hue */
+      --primary: 45 6% 12%;
+      --primary-foreground: 60 20% 99%;
+      --primary-active: 45 6% 24%;
 
-      /* Notion Blue — single structural accent */
-      --primary: 208 100% 44%;
-      --primary-foreground: 0 0% 100%;
-      --primary-active: 208 100% 34%;
-
-      /* Deep Indigo hero band */
-      --secondary: 228 59% 32%;
-      --secondary-foreground: 0 0% 100%;
-
-      /* Muted / canvas-soft */
-      --muted: 210 20% 98%;
-      --muted-foreground: 215 16% 47%;
-
-      --accent: 210 20% 96%;
-      --accent-foreground: 0 0% 9%;
+      --secondary: 60 9% 95%;
+      --secondary-foreground: 45 6% 12%;
+      --muted: 60 9% 95%;
+      --muted-foreground: 60 2% 41%;
+      --accent: 60 9% 95%;
+      --accent-foreground: 45 6% 12%;
 
       --destructive: 0 84.2% 60.2%;
       --destructive-foreground: 0 0% 98%;
 
-      /* Hairline border */
-      --border: 220 13% 91%;
-      --input: 220 13% 91%;
-      --ring: 208 100% 44%;
+      --border: 60 8% 90%;
+      --input: 60 8% 86%;
+      --ring: 221 100% 52%;
 
-      /* Border radius — feature-card default */
-      --radius: 0.75rem;
+      --radius: 0px;
+      --font-sans: "Instrument Sans", "Noto Sans JP";
     }
 
     .dark {
-      /* Near-black warm canvas — Notion night */
-      --background: 30 6% 11%;
-      --foreground: 30 9% 96%;
+      --background: 60 3% 7%;
+      --foreground: 60 9% 93%;
 
-      /* Notion-specific dark tokens */
-      --canvas: 30 6% 15%;
-      --canvas-soft: 30 6% 18%;
-      --hairline: 30 5% 22%;
-      --ink: 30 9% 96%;
-      --ink-secondary: 30 8% 80%;
-      --ink-muted: 25 5% 63%;
-      --ink-faint: 27 5% 45%;
+      --canvas: 60 3% 7%;
+      --canvas-soft: 60 3% 12%;
+      --hairline: 60 3% 17%;
+      --ink: 60 9% 93%;
+      --ink-secondary: 55 5% 78%;
+      --ink-muted: 50 3% 63%;
+      --ink-faint: 50 3% 46%;
 
-      /* Dark surface for cards */
-      --card: 30 6% 15%;
-      --card-foreground: 30 9% 96%;
+      --card: 60 3% 7%;
+      --card-foreground: 60 9% 93%;
+      --popover: 60 3% 10%;
+      --popover-foreground: 60 9% 93%;
 
-      --popover: 30 6% 15%;
-      --popover-foreground: 30 9% 96%;
+      --primary: 60 9% 93%;
+      --primary-foreground: 60 3% 7%;
+      --primary-active: 60 9% 80%;
 
-      /* Keep Notion blue — same primary */
-      --primary: 208 100% 50%;
-      --primary-foreground: 0 0% 100%;
-      --primary-active: 208 100% 40%;
-
-      /* Deep indigo hero — same */
-      --secondary: 228 59% 32%;
-      --secondary-foreground: 0 0% 100%;
-
-      /* Dark muted surface */
-      --muted: 30 6% 18%;
-      --muted-foreground: 25 5% 63%;
-
-      --accent: 30 6% 18%;
-      --accent-foreground: 30 9% 96%;
+      --secondary: 60 3% 12%;
+      --secondary-foreground: 60 9% 93%;
+      --muted: 60 3% 12%;
+      --muted-foreground: 50 3% 63%;
+      --accent: 60 3% 12%;
+      --accent-foreground: 60 9% 93%;
 
       --destructive: 0 62.8% 50%;
       --destructive-foreground: 0 0% 98%;
 
-      /* Dark hairline border — brighter so it's visible on dark cards */
-      --border: 30 5% 28%;
-      --input: 30 5% 28%;
-      --ring: 208 100% 50%;
-
-      /* Dark hairline must match border */
-      --hairline: 30 5% 28%;
+      --border: 60 3% 17%;
+      --input: 60 3% 22%;
+      --ring: 221 100% 65%;
     }
   }
 
@@ -110,13 +89,22 @@
     }
     body {
       @apply bg-background text-foreground;
-      font-family: "Inter", -apple-system, system-ui, "Segoe UI", Helvetica, Arial, sans-serif;
-      font-feature-settings: "lnum" 1, "locl" 1;
+      font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+    }
+    :focus-visible {
+      outline: 2px solid hsl(var(--ring));
+      outline-offset: 2px;
     }
     /* Cancel Radix's scroll-lock padding compensation — scrollbar-gutter already handles it */
     body[data-scroll-locked] {
       padding-right: 0 !important;
       margin-right: 0 !important;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
     }
   }
 
@@ -188,64 +176,35 @@ code[data-line-numbers-max-digits="3"] > [data-line]::before {
   width: 3rem;
 }
 
-/* Apple Liquid Glass (visionOS / macOS Sonoma style) */
-.glass-panel {
-  background: rgba(255, 255, 255, 0.72);
-  backdrop-filter: blur(24px) saturate(180%);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  box-shadow:
-    0 10px 32px -4px rgba(0, 0, 0, 0.08),
-    0 4px 12px -2px rgba(0, 0, 0, 0.04),
-    inset 0 1px 1px 0 rgba(255, 255, 255, 0.8),
-    inset 0 -1px 1px 0 rgba(0, 0, 0, 0.04);
+/* Page building blocks */
+@layer components {
+  .btn-solid {
+    @apply inline-flex items-center gap-3 bg-primary px-5 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-active;
+  }
+  .link-quiet {
+    @apply inline-flex items-center gap-1.5 text-sm font-medium text-foreground transition-colors hover:text-ink-muted;
+  }
+  .link-inline {
+    @apply font-medium text-foreground underline decoration-hairline decoration-1 underline-offset-[5px] transition-colors hover:decoration-foreground;
+  }
+  .tag {
+    @apply inline-block bg-muted px-2 py-0.5 text-xs text-ink-muted;
+  }
+  .field {
+    @apply w-full border border-input bg-transparent px-3.5 py-2.5 text-sm text-foreground placeholder:text-ink-faint focus:border-foreground focus:outline-none;
+  }
 }
 
-.dark .glass-panel {
-  background: rgba(20, 20, 24, 0.75);
-  backdrop-filter: blur(24px) saturate(180%);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow:
-    0 12px 40px -4px rgba(0, 0, 0, 0.4),
-    0 4px 16px -2px rgba(0, 0, 0, 0.25),
-    inset 0 1px 1px 0 rgba(255, 255, 255, 0.15),
-    inset 0 -1px 1px 0 rgba(0, 0, 0, 0.3);
+/* Illustrations assemble on load; hover motion lives in use-hover-motion.ts */
+@media (prefers-reduced-motion: no-preference) {
+  .iso-drop {
+    animation: iso-drop 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
 }
 
-.glass-input {
-  background: rgba(255, 255, 255, 0.65);
-  backdrop-filter: blur(16px) saturate(160%);
-  -webkit-backdrop-filter: blur(16px) saturate(160%);
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  box-shadow:
-    inset 0 1px 1px 0 rgba(255, 255, 255, 0.8),
-    0 2px 6px 0 rgba(0, 0, 0, 0.02);
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.glass-input:focus {
-  background: rgba(255, 255, 255, 0.92);
-  border-color: hsl(var(--primary));
-  box-shadow:
-    0 0 0 3px hsla(var(--primary), 0.18),
-    inset 0 1px 1px 0 rgba(255, 255, 255, 1);
-}
-
-.dark .glass-input {
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(16px) saturate(160%);
-  -webkit-backdrop-filter: blur(16px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow:
-    inset 0 1px 1px 0 rgba(255, 255, 255, 0.08),
-    0 2px 8px 0 rgba(0, 0, 0, 0.2);
-}
-
-.dark .glass-input:focus {
-  background: rgba(255, 255, 255, 0.09);
-  border-color: hsl(var(--primary));
-  box-shadow:
-    0 0 0 3px hsla(var(--primary), 0.25),
-    inset 0 1px 1px 0 rgba(255, 255, 255, 0.15);
+@keyframes iso-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-22px);
+  }
 }
