@@ -12,7 +12,7 @@ export const DATA = {
   summary:
     "**Fullstack Engineer** with **4+ years** in fintech, building **e-wallet and digital banking systems** with **Node.js, Golang, and microservices**, including core banking integrations **(T24 Temenos, NAPAS)** for clients across **Vietnam, Thailand, and Australia**.",
 
-  avatarUrl: "/me.jpeg",
+  avatarUrl: "/me-klcc.jpg",
   skills: [
     "JavaScript",
     "TypeScript",
@@ -310,7 +310,7 @@ export const DATA_JP = {
   summary:
     "**フルスタックエンジニア**として**4年以上**のフィンテック経験を持ち、**Node.js、Golang、マイクロサービス**を用いた**電子ウォレット・デジタルバンキングシステム**の構築に携わってきました。**T24 Temenos・NAPAS**等のコアバンキング統合を含む、**ベトナム、タイ、オーストラリア**のクライアント向けシステム開発の実績があります。",
 
-  avatarUrl: "/me.jpeg",
+  avatarUrl: "/me-klcc.jpg",
   skills: [
     "JavaScript",
     "TypeScript",
